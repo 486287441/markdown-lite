@@ -249,9 +249,7 @@
       "collapse": "Collapse table of contents",
       "empty": "No headings",
       "resize": "Resize table of contents",
-      "title": "Table Of Contents",
-      "expandAll": "Expand all",
-      "collapseAll": "Collapse all"
+      "title": "Table Of Contents"
     },
     "icons": {
       "files": "Files",

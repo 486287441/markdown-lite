@@ -249,9 +249,7 @@
       "collapse": "Inhaltsverzeichnis zuklappen",
       "empty": "Keine Überschriften",
       "resize": "Breite des Inhaltsverzeichnisses ändern",
-      "title": "Inhaltsverzeichnis",
-      "expandAll": "Alle ausklappen",
-      "collapseAll": "Alle einklappen"
+      "title": "Inhaltsverzeichnis"
     },
     "icons": {
       "files": "Dateien",

@@ -249,9 +249,7 @@
       "collapse": "Contraer tabla de contenido",
       "empty": "Sin encabezados",
       "resize": "Cambiar el ancho de la tabla de contenido",
-      "title": "Tabla de Contenidos",
-      "expandAll": "Expandir todo",
-      "collapseAll": "Contraer todo"
+      "title": "Tabla de Contenidos"
     },
     "icons": {
       "files": "Archivos",

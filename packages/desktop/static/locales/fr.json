@@ -249,9 +249,7 @@
       "collapse": "Réduire la table des matières",
       "empty": "Aucun titre",
       "resize": "Redimensionner la table des matières",
-      "title": "Table des matières",
-      "expandAll": "Tout développer",
-      "collapseAll": "Tout réduire"
+      "title": "Table des matières"
     },
     "icons": {
       "files": "Fichiers",

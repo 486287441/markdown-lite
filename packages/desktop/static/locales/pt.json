@@ -249,9 +249,7 @@
       "collapse": "Recolher sumário",
       "empty": "Sem títulos",
       "resize": "Redimensionar índice",
-      "title": "Índice",
-      "expandAll": "Expandir tudo",
-      "collapseAll": "Recolher tudo"
+      "title": "Índice"
     },
     "icons": {
       "files": "Arquivos",

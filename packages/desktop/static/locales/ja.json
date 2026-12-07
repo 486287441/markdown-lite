@@ -249,9 +249,7 @@
       "collapse": "目次を折りたたむ",
       "empty": "見出しがありません",
       "resize": "目次の幅を変更",
-      "title": "目次",
-      "expandAll": "すべて展開",
-      "collapseAll": "すべて折りたたむ"
+      "title": "目次"
     },
     "icons": {
       "files": "ファイル",

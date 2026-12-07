@@ -82,10 +82,63 @@ foreach ($ext in '.md', '.markdown') {
 Set-Value 'Software\RegisteredApplications' 'Markdown Lite' $capabilities
 `
 
-const powershell = async(script: string, exe?: string): Promise<string> => {
+// Chromium's default_apps_util.cc uses this Shell COM interface with an
+// extension, so selecting a default never opens a temporary document.
+const windowsPicker = String.raw`
+Add-Type @'
+using System;
+using System.Runtime.InteropServices;
+
+[ComImport, Guid("6A283FE2-ECFA-4599-91C4-E80957137B26")]
+[InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+interface IOpenWithLauncher {
+  [PreserveSig]
+  int Launch(IntPtr owner, [MarshalAs(UnmanagedType.LPWStr)] string extension, int flags);
+}
+
+public static class MarkdownDefaultPicker {
+  [DllImport("ole32.dll")]
+  static extern int CoCreateInstance(ref Guid clsid, IntPtr outer, uint context,
+    ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out IOpenWithLauncher launcher);
+
+  [DllImport("ole32.dll")]
+  static extern int CoAllowSetForegroundWindow(
+    [MarshalAs(UnmanagedType.IUnknown)] object launcher, IntPtr reserved);
+
+  public static int Show(Guid clsid, IntPtr owner, string extension) {
+    var iid = typeof(IOpenWithLauncher).GUID;
+    IOpenWithLauncher launcher;
+    int status = CoCreateInstance(ref clsid, IntPtr.Zero, 4, ref iid, out launcher);
+    if (status < 0) return status;
+    try {
+      CoAllowSetForegroundWindow(launcher, IntPtr.Zero);
+      return launcher.Launch(owner, extension, 0x2004);
+    } finally {
+      Marshal.ReleaseComObject(launcher);
+    }
+  }
+}
+'@
+$key = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\OpenWith'
+$clsid = (Get-ItemProperty -LiteralPath $key -Name OpenWithLauncher).OpenWithLauncher
+$owner = [IntPtr][long]$env:MARKDOWN_LITE_PICKER_OWNER
+$result = [MarkdownDefaultPicker]::Show([Guid]$clsid, $owner, $env:MARKDOWN_LITE_PICKER_EXTENSION)
+if ($result -lt 0 -and $result -ne [int]0x800704C7) {
+  throw ('Could not launch the Windows default app picker: 0x{0:X8}' -f $result)
+}
+`
+
+const windowsExtensions = ['.md', '.markdown'] as const
+type WindowsExtension = typeof windowsExtensions[number]
+
+const powershell = async(
+  script: string,
+  exe?: string,
+  picker?: { extension: WindowsExtension, owner: string }
+): Promise<string> => {
   const encoded = Buffer.from("$ErrorActionPreference = 'Stop'; [Console]::OutputEncoding = [Text.Encoding]::UTF8;\n" + script, 'utf16le').toString('base64')
   const executable = path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe')
-  const { stdout } = await runFile(executable, ['-NoProfile', '-NonInteractive', '-EncodedCommand', encoded], {
+  const { stdout } = await runFile(executable, ['-NoProfile', '-NonInteractive', '-STA', '-EncodedCommand', encoded], {
     env: {
       ...process.env,
       MARKDOWN_LITE_ASSOCIATION_EXE: exe,
@@ -93,10 +146,12 @@ const powershell = async(script: string, exe?: string): Promise<string> => {
       // pointing at the executable the user previously selected.
       MARKDOWN_LITE_ASSOCIATION_PROGID: exe
         ? 'MarkdownLite.Document.' + createHash('sha256').update(exe.toLowerCase()).digest('hex').slice(0, 16)
-        : undefined
+        : undefined,
+      MARKDOWN_LITE_PICKER_EXTENSION: picker?.extension,
+      MARKDOWN_LITE_PICKER_OWNER: picker?.owner
     },
     windowsHide: true,
-    timeout: 10000
+    timeout: picker ? 0 : 10000
   })
   return stdout.trim()
 }
@@ -110,14 +165,17 @@ const checkMac = async(action: 'check' | 'set' = 'check'): Promise<boolean> => {
   return result.stdout.trim() === 'true'
 }
 
-const isDefault = async(): Promise<boolean> => {
-  if (process.platform === 'darwin') return checkMac()
-  const executable = (await currentWindowsExecutable()).toLowerCase()
+const pendingWindowsExtensions = async(exe: string): Promise<WindowsExtension[]> => {
   const handlers = (await powershell(windowsQuery)).split(/\r?\n/)
-  if (handlers.length !== 2) return false
-  return (await Promise.all(handlers.map(handler => realpath(handler).catch(() => ''))))
-    .every(handler => handler.toLowerCase() === executable)
+  if (handlers.length !== windowsExtensions.length) throw Error('Unexpected Windows association query result')
+  const paths = await Promise.all(handlers.map(handler => realpath(handler).catch(() => '')))
+  return windowsExtensions.filter((_, index) => paths[index].toLowerCase() !== exe.toLowerCase())
 }
+
+const isDefault = async(): Promise<boolean> =>
+  process.platform === 'darwin'
+    ? checkMac()
+    : (await pendingWindowsExtensions(await currentWindowsExecutable())).length === 0
 
 export const registerDefaultMarkdown = (preferences: Preference): void => {
   let asking = false
@@ -141,13 +199,28 @@ export const registerDefaultMarkdown = (preferences: Preference): void => {
         await notify(win, await checkMac('set'))
         return
       }
-      await powershell(windowsRegistration, await currentWindowsExecutable())
-      if (await isDefault()) {
+      const exe = await currentWindowsExecutable()
+      let pending = await pendingWindowsExtensions(exe)
+      if (pending.length === 0) {
         await notify(win, true)
         return
       }
-      // Chromium's per-extension chooser uses undocumented COM. Use the
-      // supported app-specific Settings URI, with the generic page as fallback.
+      await powershell(windowsRegistration, exe)
+      try {
+        for (const extension of windowsExtensions) {
+          if (win.isDestroyed()) return
+          if (!pending.includes(extension)) continue
+          const owner = win.getNativeWindowHandle().readUInt32LE().toString()
+          await powershell(windowsPicker, undefined, { extension, owner })
+          pending = await pendingWindowsExtensions(exe)
+        }
+        await notify(win, pending.length === 0)
+        return
+      } catch (error) {
+        log.warn('Could not launch the Windows default app picker', error)
+        if (win.isDestroyed()) return
+      }
+
       const verifyOnReturn = (): void => {
         void isDefault().then(confirmed => {
           if (confirmed) return notify(win, true)

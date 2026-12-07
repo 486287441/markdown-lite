@@ -249,9 +249,7 @@
       "collapse": "收起目錄",
       "empty": "尚無標題",
       "resize": "調整目錄寬度",
-      "title": "目錄",
-      "expandAll": "全部展開",
-      "collapseAll": "全部折疊"
+      "title": "目錄"
     },
     "icons": {
       "files": "檔案",

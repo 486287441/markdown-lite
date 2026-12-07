@@ -249,9 +249,7 @@
       "collapse": "Comprimi sommario",
       "empty": "Nessuna intestazione",
       "resize": "Ridimensiona il sommario",
-      "title": "Sommario",
-      "expandAll": "Espandi tutto",
-      "collapseAll": "Comprimi tutto"
+      "title": "Sommario"
     },
     "icons": {
       "files": "File",

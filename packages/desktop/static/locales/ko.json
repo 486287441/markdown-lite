@@ -249,9 +249,7 @@
       "collapse": "목차 접기",
       "empty": "제목 없음",
       "resize": "목차 너비 조절",
-      "title": "목차",
-      "expandAll": "모두 펼치기",
-      "collapseAll": "모두 접기"
+      "title": "목차"
     },
     "icons": {
       "files": "파일",
