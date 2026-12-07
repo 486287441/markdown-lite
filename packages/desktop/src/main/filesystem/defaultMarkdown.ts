@@ -23,7 +23,7 @@ function run(args) {
   const url = $.NSURL.fileURLWithPath(args[0]);
   const id = ObjC.unwrap($.NSBundle.bundleWithPath(args[0]).bundleIdentifier);
   if (!id) throw Error('Missing application bundle identifier');
-  const types = [...new Set(['md', 'markdown'].map(ext => ObjC.unwrap(
+  const types = [...new Set(['md'].map(ext => ObjC.unwrap(
     $.UTTypeCreatePreferredIdentifierForTag($('public.filename-extension'), $(ext), $('public.data'))
   )))];
   if (types.some(type => !type || !type.includes('markdown'))) throw Error('Missing Markdown content type');
@@ -50,7 +50,7 @@ public static class MarkdownAssociation {
   public static extern int AssocQueryString(uint flags, uint str, string ext, string verb, StringBuilder result, ref uint length);
 }
 '@
-foreach ($ext in '.md', '.markdown') {
+foreach ($ext in '.md') {
   $buffer = New-Object Text.StringBuilder 32768
   $length = [uint32]$buffer.Capacity
   $status = [MarkdownAssociation]::AssocQueryString(0, 2, $ext, 'open', $buffer, [ref]$length)
@@ -128,7 +128,7 @@ if ($result -lt 0 -and $result -ne [int]0x800704C7) {
 }
 `
 
-const windowsExtensions = ['.md', '.markdown'] as const
+const windowsExtensions = ['.md'] as const
 type WindowsExtension = typeof windowsExtensions[number]
 
 const powershell = async(
