@@ -11,7 +11,6 @@
       "newTab": "Nuova scheda",
       "newWindow": "Nuova finestra",
       "openFile": "Apri file…",
-      "openFolder": "Apri cartella…",
       "openRecent": "Documenti recenti",
       "openRecentMore": "Cerca nei documenti recenti…",
       "clearRecentlyUsed": "Svuota elenco dei file recenti",
@@ -20,13 +19,6 @@
       "autoSave": "Salvataggio automatico",
       "moveTo": "Sposta in",
       "rename": "Rinomina",
-      "export": "Esporta",
-      "exportHtml": "Esporta in HTML",
-      "exportPdf": "Esporta in PDF",
-      "convertWithPandoc": "Converti con Pandoc",
-      "import": "Importa",
-      "print": "Stampa",
-      "closeTab": "Chiudi scheda",
       "closeWindow": "Chiudi finestra",
       "quit": "Esci",
       "preferences": "Preferenze",
@@ -97,15 +89,11 @@
       "askQuestion": "Chiedi",
       "reportBug": "Segnala un bug",
       "viewSource": "Visualizza il codice sorgente",
-      "followUs": "Seguici",
-      "support": "Sostieni MarkText",
       "license": "Licenza",
-      "about": "Informazioni",
       "checkUpdates": "Controllo aggiornamenti"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "Informazioni su MarkText",
       "checkUpdates": "Controllo aggiornamenti…",
       "preferences": "Preferenze",
       "services": "Servizi",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "Visualizza",
-      "toggleSidebar": "Mostra/nascondi barra laterale",
-      "toggleTabbar": "Mostra/nascondi barra delle schede",
       "commandPalette": "Elenco dei comandi",
       "sourceCodeMode": "Modalità codice sorgente",
-      "typewriterMode": "Modalità macchina da scrivere",
-      "focusMode": "Modalità focalizzata",
       "toggleTableOfContents": "Mostra/nascondi Sommario",
       "reloadImages": "Ricarica immagini",
       "showDeveloperTools": "Mostra strumenti di sviluppo",
@@ -409,7 +393,6 @@
     "title": "Preferenze",
     "learnMore": "Scopri di più su: {name}",
     "search": {
-      "placeholder": "Cerca preferenze…"
     },
     "categories": {
       "general": "Generali",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "Creato con <3 dai Collaboratori di GitHub"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "Si vuole veramente spostare \"{name}\" nel cestino?",
     "cancel": "Annulla",
-    "changesWillBeLost": "Le modifiche andranno perse",
     "close": "Chiudi",
-    "dontSave": "Non salvare",
     "fileExists": "Il file {filename} esiste",
     "importWarning": "Avviso per l’importazione",
     "installPandoc": "Pandoc non trovato. Installarlo o impostare la variabile d’ambiente MARKTEXT_PANDOC per l’eseguibile pandoc e riavviare MarkText.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…e {count} più",
     "replace": "Sostituisci",
     "save": "Salva",
-    "saveChanges": "Salva modifiche",
     "unsafeFileTitle": "File potenzialmente non sicuro",
     "unsafeFileMessage": "Questo link apre un file che può eseguire codice",
     "unsafeFileDetail": "\"{name}\" è un programma eseguibile o uno script. Se lo si apre può essere eseguito sul PC. Continuare solo se lo si considera attendibile!",
@@ -990,9 +968,6 @@
       "failed": "Esportazione in {type} non riuscita"
     },
     "insertTable": {
-      "title": "Inserire tabella",
-      "rows": "Righe",
-      "columns": "Colonne"
     },
     "mediaViewer": {
       "title": "Anteprima",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "Errore: controllo ortografico disabilitato",
-      "errorSwitchingLanguage": "Il cambio di lingua del correttore ortografico in: {languageCode} ha provocato un errore",
-      "languageMissing": "Il correttore ortografico per la lingua {languageCode} è assente",
-      "switchError": "Errore nel passaggio al correttore ortografico per {languageCode}: {error}",
-      "title": "Correzione ortografica"
     },
     "tabs": {
       "close": "Chiudi {name}",
@@ -1038,7 +1008,6 @@
     "defaultNote": "Si applica a tutti i file già esistenti aperti a partire da questo momento. Restano modificabili tutti i nuovi file.",
     "unsaved": "La modalità lettura è attiva. Le modifiche non salvate vengono comunque conservate. Il salvataggio automatico è sospeso.",
     "failed": "Impossibile cambiare la modalità del documento",
-    "closeSave": "Passa alla modalità modifica e salva",
     "exportSource": "Scegli una destinazione di esportazione diversa dal file di origine.",
     "unavailable": "Non disponibile in modalità lettura.",
     "viewImage": "Visualizza immagine",

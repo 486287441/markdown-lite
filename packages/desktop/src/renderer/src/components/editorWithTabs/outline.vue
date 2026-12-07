@@ -59,39 +59,6 @@
       @mouseenter="enter"
       @mouseleave="leave"
     >
-      <span
-        v-if="docked"
-        class="outline-title"
-        :title="t('sideBar.toc.title')"
-      >{{
-        t('sideBar.toc.title')
-      }}</span>
-      <icon-tooltip :content="bulkLabel">
-        <span
-          v-show="hasHeadings"
-          class="outline-bulk-anchor"
-        >
-          <button
-            class="plain-button outline-bulk-toggle"
-            type="button"
-            :aria-label="bulkLabel"
-            :disabled="!tocRef?.canToggleAll"
-            @mousedown.prevent
-            @click="tocRef?.toggleAll()"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              aria-hidden="true"
-            >
-              <path d="M8 4h12v12M4 8h12v12H4z" />
-              <path :d="tocRef?.allCollapsed ? 'M7 14h6m-3-3v6' : 'M7 14h6'" />
-            </svg>
-          </button>
-        </span>
-      </icon-tooltip>
       <toc
         ref="tocRef"
         :visible="visible"
@@ -121,7 +88,6 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
-import { useEditorStore } from '@/store/editor'
 import { useLayoutStore } from '@/store/layout'
 import { MIN_EDITOR_WIDTH } from '@/util/editorLayout'
 import Toc from '../sideBar/toc.vue'
@@ -131,14 +97,9 @@ import bus from '@/bus'
 const { t } = useI18n()
 const layoutStore = useLayoutStore()
 const { showToc } = storeToRefs(layoutStore)
-const editorStore = useEditorStore()
-const hasHeadings = computed(() => editorStore.listToc.length > 0)
 const outlineRef = ref<HTMLElement | null>(null)
 const toggleRef = ref<HTMLButtonElement | null>(null)
 const tocRef = ref<InstanceType<typeof Toc> | null>(null)
-const bulkLabel = computed(() =>
-  t(tocRef.value?.allCollapsed ? 'sideBar.toc.expandAll' : 'sideBar.toc.collapseAll')
-)
 const hovering = ref(false)
 const docked = showToc
 const onRight = computed(() => layoutStore.outlinePosition === 'right')
@@ -251,7 +212,7 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
 }
 .document-outline.is-right {
-  inset: 0 0 0 auto;
+  inset: 0 -3px 0 auto;
   order: 1;
 }
 .document-outline.is-expanded {
@@ -295,31 +256,19 @@ onBeforeUnmount(() => {
 .outline-toggle svg.points-right {
   transform: rotate(180deg);
 }
-.outline-title {
-  position: absolute;
-  top: 0;
-  left: 48px;
-  right: 48px;
-  height: 32px;
-  line-height: 32px;
-  font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 .outline-resizer {
   position: absolute;
-  inset: 0 0 0 auto;
+  inset: 0 -3px 0 auto;
   z-index: 2;
   box-sizing: border-box;
-  width: 3px;
+  width: 8px;
   cursor: col-resize;
   pointer-events: auto;
   touch-action: none;
   -webkit-app-region: no-drag;
 }
 .is-right .outline-resizer {
-  inset: 0 auto 0 0;
+  inset: 0 auto 0 -3px;
 }
 .outline-resizer:hover,
 .outline-resizer:focus-visible,
@@ -332,57 +281,17 @@ onBeforeUnmount(() => {
   border-right: 0;
   border-left: 2px solid var(--iconColor);
 }
-.outline-bulk-anchor {
-  position: absolute;
-  top: 0;
-  right: 8px;
-  opacity: 0;
-}
-.is-right .outline-bulk-anchor {
-  left: 8px;
-  right: auto;
-}
-.document-outline:hover .outline-bulk-anchor,
-.document-outline:focus-within .outline-bulk-anchor {
-  opacity: 1;
-}
-.outline-bulk-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 5px;
-  color: var(--sideBarIconColor);
-}
-.outline-bulk-toggle:hover:not(:disabled) {
-  background: var(--sideBarItemHoverBgColor);
-}
-.outline-bulk-toggle:disabled {
-  opacity: 0.4;
-}
-.outline-bulk-toggle:focus-visible {
-  outline: 1px solid var(--focusColor);
-}
-.outline-bulk-toggle svg {
-  width: 20px;
-  height: 20px;
-}
 .outline-body {
   position: absolute;
-  inset: 24px auto 16px 0;
+  inset: 0 auto 0 0;
   box-sizing: border-box;
   width: var(--outline-width);
-  padding: 40px 8px 12px;
-  background: var(--editorBgColor);
+  padding: 8px 8px 10px;
+  background: color-mix(in srgb, var(--editorColor) 3%, var(--editorBgColor));
   border-radius: 8px;
   opacity: 0;
   visibility: hidden;
   transform: translateX(-8px);
-  transition:
-    opacity 180ms ease,
-    transform 180ms ease,
-    visibility 180ms;
   pointer-events: none;
 }
 .is-expanded .outline-body {
@@ -402,17 +311,6 @@ onBeforeUnmount(() => {
 }
 .is-floating .outline-body {
   top: 16px;
-}
-.is-floating .outline-bulk-anchor {
-  top: 8px;
-}
-.is-floating.is-visible .outline-body {
-  box-shadow: 3px 4px 16px rgb(0 0 0 / 10%);
-}
-@media (prefers-reduced-motion: reduce) {
-  .outline-body {
-    transition: none;
-  }
 }
 </style>
 

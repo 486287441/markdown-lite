@@ -14,7 +14,7 @@
       highlight-current
       :props="defaultProps"
       :expand-on-click-node="false"
-      :indent="10"
+      :indent="12"
       :icon="ArrowRight"
       @node-click="handleClick"
       @node-expand="onExpand"
@@ -268,7 +268,7 @@ const handleClick = (data: { slug?: unknown }): void => {
 }
 
 .side-bar-toc .el-tree-node {
-  margin-top: 8px;
+  margin-top: 2px;
 }
 
 .side-bar-toc .el-tree {
@@ -290,7 +290,8 @@ const handleClick = (data: { slug?: unknown }): void => {
    `el-text` imposed, which beat the themed color from `.el-tree` (#5094). */
 .side-bar-toc .el-tree-node__label {
   display: inline-block;
-  max-width: 100%;
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   color: inherit;
   align-self: center;
@@ -307,6 +308,14 @@ const handleClick = (data: { slug?: unknown }): void => {
   background-color: var(--sideBarItemHoverBgColor);
 }
 
+.side-bar-toc .el-tree-node__content {
+  gap: 3px;
+  min-height: 26px;
+  padding-inline-end: 6px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
 .side-bar-toc .el-tree-node__content:hover {
   background: var(--sideBarItemHoverBgColor);
 }
@@ -314,8 +323,9 @@ const handleClick = (data: { slug?: unknown }): void => {
 /* Element Plus paints `.is-current` from a selector carrying
    `.el-tree--highlight-current`, so overriding it needs that class too. */
 .side-bar-toc .el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
-  background-color: var(--sideBarItemHoverBgColor);
-  color: var(--themeColor);
+  background-color: color-mix(in srgb, var(--editorColor) 10%, var(--editorBgColor));
+  color: var(--editorColor);
+  font-weight: 600;
 }
 
 .side-bar-toc > li {

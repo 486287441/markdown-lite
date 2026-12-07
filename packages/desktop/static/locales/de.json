@@ -11,7 +11,6 @@
       "newTab": "Neuer Tab",
       "newWindow": "Neues Fenster",
       "openFile": "Datei öffnen...",
-      "openFolder": "Ordner öffnen...",
       "openRecent": "Zuletzt verwendet",
       "openRecentMore": "Zuletzt verwendet durchsuchen...",
       "clearRecentlyUsed": "Zuletzt verwendet löschen",
@@ -20,13 +19,6 @@
       "autoSave": "Automatisch speichern",
       "moveTo": "Verschieben nach",
       "rename": "Umbenennen",
-      "export": "Exportieren",
-      "exportHtml": "Als HTML exportieren",
-      "exportPdf": "Als PDF exportieren",
-      "convertWithPandoc": "Mit Pandoc konvertieren",
-      "import": "Importieren",
-      "print": "Drucken",
-      "closeTab": "Tab schließen",
       "closeWindow": "Fenster schließen",
       "quit": "Beenden",
       "preferences": "Einstellungen",
@@ -97,15 +89,11 @@
       "askQuestion": "Frage stellen",
       "reportBug": "Fehler melden",
       "viewSource": "Quellcode anzeigen",
-      "followUs": "Folgen Sie uns",
-      "support": "MarkText unterstützen",
       "license": "Lizenz",
-      "about": "Über",
       "checkUpdates": "Updates prüfen"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "Über MarkText",
       "checkUpdates": "Nach Updates suchen...",
       "preferences": "Einstellungen",
       "services": "Dienste",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "Ansicht",
-      "toggleSidebar": "Seitenleiste umschalten",
-      "toggleTabbar": "Tab-Leiste umschalten",
       "commandPalette": "Befehlspalette",
       "sourceCodeMode": "Quellcode-Modus",
-      "typewriterMode": "Schreibmaschinen-Modus",
-      "focusMode": "Fokus-Modus",
       "toggleTableOfContents": "Inhaltsverzeichnis anzeigen",
       "reloadImages": "Bilder neu laden",
       "showDeveloperTools": "Entwicklertools anzeigen",
@@ -409,7 +393,6 @@
     "title": "Einstellungen",
     "learnMore": "Mehr erfahren: {name}",
     "search": {
-      "placeholder": "In Einstellungen suchen..."
     },
     "categories": {
       "general": "Allgemein",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "Urheberrecht Mitwirkende"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "Möchtest du \"{name}\" wirklich in den Papierkorb verschieben?",
     "cancel": "Abbrechen",
-    "changesWillBeLost": "Änderungen gehen verloren",
     "close": "Schließen",
-    "dontSave": "Nicht speichern",
     "fileExists": "Datei existiert bereits: {filename}",
     "importWarning": "Import-Warnung",
     "installPandoc": "Pandoc wurde nicht gefunden. Installieren Sie es, oder setzen Sie die Umgebungsvariable MARKTEXT_PANDOC auf den Pfad zur pandoc-Binary und starten Sie MarkText neu.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…und {count} weitere",
     "replace": "Ersetzen",
     "save": "Speichern",
-    "saveChanges": "Änderungen speichern",
     "unsafeFileTitle": "Möglicherweise unsichere Datei",
     "unsafeFileMessage": "Dieser Link öffnet eine Datei, die Code ausführen kann",
     "unsafeFileDetail": "„{name}“ ist eine ausführbare Datei oder ein Skript. Das Öffnen kann Programme auf Ihrem Computer ausführen. Fahren Sie nur fort, wenn Sie diesem Dokument vertrauen.",
@@ -990,9 +968,6 @@
       "failed": "{type}-Export fehlgeschlagen"
     },
     "insertTable": {
-      "title": "Tabelle einfügen",
-      "rows": "Zeilen",
-      "columns": "Spalten"
     },
     "mediaViewer": {
       "title": "Vorschau",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "Fehler beim Deaktivieren der Rechtschreibprüfung",
-      "errorSwitchingLanguage": "Fehler beim Wechseln der Rechtschreibprüfungssprache {languageCode}",
-      "languageMissing": "Rechtschreibprüfungssprache fehlt {languageCode}",
-      "switchError": "Rechtschreibprüfung-Wechselfehler für {languageCode}, {error}",
-      "title": "Rechtschreibprüfung"
     },
     "tabs": {
       "close": "{name} schließen",
@@ -1038,7 +1008,6 @@
     "defaultNote": "Gilt für vorhandene Dateien, die ab jetzt geöffnet werden. Neue Dokumente bleiben bearbeitbar.",
     "unsaved": "Der Lesemodus ist aktiviert. Ungespeicherte Änderungen bleiben erhalten; das automatische Speichern ist pausiert.",
     "failed": "Der Dokumentmodus konnte nicht gewechselt werden",
-    "closeSave": "Zum Bearbeitungsmodus wechseln und speichern",
     "exportSource": "Wählen Sie ein anderes Exportziel als die Quelldatei.",
     "unavailable": "Im Lesemodus nicht verfügbar",
     "viewImage": "Bild anzeigen",

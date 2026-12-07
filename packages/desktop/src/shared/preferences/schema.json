@@ -1,4 +1,9 @@
 {
+  "defaultMarkdownAsked": {
+    "description": "General--Whether the default Markdown app prompt has been answered.--internal",
+    "type": "boolean",
+    "default": false
+  },
   "autoSave": {
     "description": "General--Automatically save the content being edited.",
     "type": "boolean",

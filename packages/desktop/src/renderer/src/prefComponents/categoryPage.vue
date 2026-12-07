@@ -7,6 +7,12 @@
         <input type="checkbox" :checked="restorePosition" :disabled="restorePosition === undefined"
           @change="savePosition">
       </label>
+      <div v-if="canSetDefault" class="setting-line">
+        <span>{{ associationCopy.setting }}</span>
+        <button type="button" class="default-app-button" :disabled="settingDefault || isDevelopment" @click="setDefault">
+          {{ associationCopy.action }}
+        </button>
+      </div>
     </template>
     <template v-else>
       <fieldset>
@@ -55,12 +61,25 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePreferencesStore } from '@/store/preferences'
 import { isDarkThemeId } from 'common/theme'
+import { defaultMarkdownCopy } from 'common/defaultMarkdownCopy'
 import type { PreferenceCategoryId } from './categories'
 
 defineProps<{ category: PreferenceCategoryId }>()
 const { t, locale } = useI18n()
 const zh = computed(() => locale.value.startsWith('zh'))
 const store = usePreferencesStore()
+const canSetDefault = /Mac|Win/.test(navigator.platform)
+const isDevelopment = import.meta.env.DEV
+const associationCopy = computed(() => defaultMarkdownCopy(locale.value))
+const settingDefault = ref(false)
+const setDefault = async (): Promise<void> => {
+  settingDefault.value = true
+  try {
+    await window.electron.ipcRenderer.invoke('mt::default-markdown::request', false)
+  } finally {
+    settingDefault.value = false
+  }
+}
 const themes = [
   { value: 'light', zh: '浅色', en: 'Light' },
   { value: 'dark', zh: '深色', en: 'Dark' },
@@ -110,6 +129,7 @@ input { accent-color: var(--editorColor); }
   border-top: 1px solid color-mix(in srgb, var(--editorColor) 12%, transparent);
   min-height: 56px;
 }
+.default-app-button { color: inherit; background: transparent; border: 1px solid #8887; border-radius: 20px; padding: 5px 10px; font: inherit; cursor: pointer; }
 select { color: inherit; background: var(--editorBgColor); border: 1px solid #8887; border-radius: 20px; padding: 5px 10px; max-width: 55%; font: inherit; }
 .appearance-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .appearance-choices button { min-width: 0; padding: 5px 5px 8px; background: transparent; color: inherit; font: inherit; border: 1px solid #8887; border-radius: 10px; cursor: pointer; }

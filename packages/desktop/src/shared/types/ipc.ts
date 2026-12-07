@@ -36,6 +36,7 @@ export type SaveDocumentResult =
 import type { StateIpcInvokeChannels, StateIpcMainEvents } from './applicationState'
 
 export interface IpcInvokeChannels extends StateIpcInvokeChannels {
+  'mt::default-markdown::request': { args: [automatic: boolean]; ret: void }
   'mt::get-recently-used-documents': { args: []; ret: RecentDocument[] }
   'mt::project-remove-root': { args: [key: string]; ret: boolean }
   'mt::project-retry-root': { args: [key: string]; ret: boolean }

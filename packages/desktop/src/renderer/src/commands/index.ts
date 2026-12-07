@@ -719,11 +719,4 @@ export const getCommandsWithDescriptions = async(): Promise<CommandDescriptor[]>
   return commands
 }
 
-for (const item of commands) {
-  const { id, description } = item
-  if (id && !description) {
-    item.description = getCommandDescriptionById(id)
-  }
-}
-
 export default commands

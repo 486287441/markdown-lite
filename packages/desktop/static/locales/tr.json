@@ -11,7 +11,6 @@
       "newTab": "Yeni Sekme",
       "newWindow": "Yeni Pencere",
       "openFile": "Dosya Aç...",
-      "openFolder": "Klasör Aç...",
       "openRecent": "Son Kullanılanları Aç",
       "openRecentMore": "Son kullanılanlarda ara...",
       "clearRecentlyUsed": "Son Kullanılanları Temizle",
@@ -20,13 +19,6 @@
       "autoSave": "Otomatik Kaydet",
       "moveTo": "Taşı",
       "rename": "Yeniden Adlandır",
-      "export": "Dışa Aktar",
-      "exportHtml": "HTML Olarak Dışa Aktar",
-      "exportPdf": "PDF Olarak Dışa Aktar",
-      "convertWithPandoc": "Pandoc ile dönüştür",
-      "import": "İçe Aktar",
-      "print": "Yazdır",
-      "closeTab": "Sekmeyi Kapat",
       "closeWindow": "Pencereyi Kapat",
       "quit": "Çıkış",
       "preferences": "Tercihler",
@@ -97,15 +89,11 @@
       "askQuestion": "Soru Sor",
       "reportBug": "Hata Bildir",
       "viewSource": "Kaynağı Görüntüle",
-      "followUs": "Bizi Takip Edin",
-      "support": "MarkText'e Destek Ol",
       "license": "Lisans",
-      "about": "Hakkında",
       "checkUpdates": "Güncellemeleri Denetle"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "MarkText Hakkında",
       "checkUpdates": "Güncellemeleri Denetle...",
       "preferences": "Tercihler",
       "services": "Hizmetler",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "Görünüm",
-      "toggleSidebar": "Kenar Çubuğunu Aç/Kapat",
-      "toggleTabbar": "Sekme Çubuğunu Aç/Kapat",
       "commandPalette": "Komut Paleti",
       "sourceCodeMode": "Kaynak Kod Modu",
-      "typewriterMode": "Daktilo Modu",
-      "focusMode": "Odak Modu",
       "toggleTableOfContents": "İçindekileri göster",
       "reloadImages": "Görselleri Yeniden Yükle",
       "showDeveloperTools": "Geliştirici Araçlarını Göster",
@@ -409,7 +393,6 @@
     "title": "Tercihler",
     "learnMore": "Daha fazla bilgi: {name}",
     "search": {
-      "placeholder": "Tercihlerde ara..."
     },
     "categories": {
       "general": "Genel",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Telif Hakkı © Luo Ran 2017-{year}",
-    "copyrightContributors": "Github Katkıda Bulunanlar tarafından <3 ile yapıldı"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "\"{name}\" öğesini çöp kutusuna taşımak istediğinizden emin misiniz?",
     "cancel": "İptal",
-    "changesWillBeLost": "Değişiklikler kaybolacak",
     "close": "Kapat",
-    "dontSave": "Kaydetme",
     "fileExists": "Dosya zaten var: {filename}",
     "importWarning": "İçe aktarma uyarısı",
     "installPandoc": "Pandoc bulunamadı. Yükleyin veya MARKTEXT_PANDOC ortam değişkenini pandoc çalıştırılabilir dosyasının yolu olarak ayarlayıp MarkText'i yeniden başlatın.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…ve {count} tane daha",
     "replace": "Değiştir",
     "save": "Kaydet",
-    "saveChanges": "Değişiklikleri kaydet",
     "unsafeFileTitle": "Güvenli olmayabilecek dosya",
     "unsafeFileMessage": "Bu bağlantı, kod çalıştırabilen bir dosyayı açar",
     "unsafeFileDetail": "\"{name}\" bir yürütülebilir veya betik dosyasıdır. Açmak, bilgisayarınızda program çalıştırabilir. Yalnızca bu belgeye güveniyorsanız devam edin.",
@@ -990,9 +968,6 @@
       "failed": "{type} dışa aktarma başarısız"
     },
     "insertTable": {
-      "title": "Tablo Ekle",
-      "rows": "Satırlar",
-      "columns": "Sütunlar"
     },
     "mediaViewer": {
       "title": "Önizleme",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "Yazım denetimi devre dışı hatası",
-      "errorSwitchingLanguage": "Yazım denetimi dili değiştirilirken hata {languageCode}",
-      "languageMissing": "Yazım denetimi dili eksik {languageCode}",
-      "switchError": "{languageCode} için yazım denetimi değiştirme hatası, {error}",
-      "title": "Yazım Denetimi"
     },
     "tabs": {
       "close": "Kapat: {name}",
@@ -1038,7 +1008,6 @@
     "defaultNote": "Bundan sonra açılacak mevcut dosyalar için geçerlidir. Yeni belgeler düzenlenebilir kalır.",
     "unsaved": "Okuma Modu açık. Kaydedilmemiş değişiklikler korunuyor ve otomatik kaydetme duraklatıldı.",
     "failed": "Belge modu değiştirilemedi",
-    "closeSave": "Düzenleme Moduna Geç ve Kaydet",
     "exportSource": "Dışa aktarma için kaynak dosyadan farklı bir hedef seçin.",
     "unavailable": "Okuma Modunda kullanılamaz",
     "viewImage": "Görseli Görüntüle",

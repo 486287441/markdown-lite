@@ -11,7 +11,6 @@
       "newTab": "新建标签页",
       "newWindow": "新建窗口",
       "openFile": "打开文件…",
-      "openFolder": "打开文件夹…",
       "openRecent": "打开最近",
       "openRecentMore": "搜索最近使用...",
       "clearRecentlyUsed": "清除最近使用",
@@ -20,13 +19,6 @@
       "autoSave": "自动保存",
       "moveTo": "移动到",
       "rename": "重命名",
-      "export": "导出",
-      "exportHtml": "导出为 HTML",
-      "exportPdf": "导出为 PDF",
-      "convertWithPandoc": "使用 Pandoc 转换",
-      "import": "导入",
-      "print": "打印",
-      "closeTab": "关闭标签页",
       "closeWindow": "关闭窗口",
       "quit": "退出",
       "preferences": "偏好设置",
@@ -97,15 +89,11 @@
       "askQuestion": "提问",
       "reportBug": "报告错误",
       "viewSource": "查看源码",
-      "followUs": "关注我们",
-      "support": "支持 MarkText",
       "license": "许可证",
-      "about": "关于",
       "checkUpdates": "检查更新"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "关于 MarkText",
       "checkUpdates": "检查更新…",
       "preferences": "偏好设置",
       "services": "服务",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "视图",
-      "toggleSidebar": "切换侧边栏",
-      "toggleTabbar": "切换标签栏",
       "commandPalette": "命令面板",
       "sourceCodeMode": "源码模式",
-      "typewriterMode": "打字机模式",
-      "focusMode": "专注模式",
       "toggleTableOfContents": "显示目录",
       "reloadImages": "重新加载图片",
       "showDeveloperTools": "显示开发者工具",
@@ -409,7 +393,6 @@
     "title": "偏好设置",
     "learnMore": "了解更多：{name}",
     "search": {
-      "placeholder": "搜索偏好设置…"
     },
     "categories": {
       "general": "通用",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "版权贡献者"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "确定要将“{name}”移到回收站吗？",
     "cancel": "取消",
-    "changesWillBeLost": "更改将丢失",
     "close": "关闭",
-    "dontSave": "放弃保存",
     "fileExists": "文件已存在：{filename}",
     "importWarning": "导入警告",
     "installPandoc": "未找到 Pandoc。请先安装，或将环境变量 MARKTEXT_PANDOC 设为 pandoc 可执行文件的路径后重启 MarkText。",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…另有 {count} 条",
     "replace": "替换",
     "save": "保存",
-    "saveChanges": "保存修改",
     "unsafeFileTitle": "潜在不安全的文件",
     "unsafeFileMessage": "此链接将打开一个可执行代码的文件",
     "unsafeFileDetail": "“{name}”是可执行文件或脚本文件。打开它可能会在你的计算机上运行程序。请仅在信任此文档时继续。",
@@ -985,9 +963,6 @@
       "failed": "图片插入失败"
     },
     "insertTable": {
-      "title": "插入表格",
-      "rows": "行",
-      "columns": "列"
     },
     "mediaViewer": {
       "title": "预览",
@@ -1018,11 +993,6 @@
       "failed": "打印失败"
     },
     "spellcheck": {
-      "title": "拼写检查",
-      "disabledError": "拼写检查已禁用错误",
-      "errorSwitchingLanguage": "切换拼写检查语言时出错 {languageCode}",
-      "languageMissing": "拼写检查语言缺失 {languageCode}",
-      "switchError": "{languageCode} 拼写检查切换错误，{error}"
     },
     "tabs": {
       "close": "关闭 {name}",
@@ -1038,7 +1008,6 @@
     "defaultNote": "仅影响之后打开的现有文件；新建文档仍以编辑模式打开。",
     "unsaved": "已进入阅读模式，未保存修改已保留，自动保存已暂停。",
     "failed": "切换文档模式失败",
-    "closeSave": "切换到编辑模式并保存",
     "exportSource": "请选择源文件以外的导出位置。",
     "unavailable": "阅读模式下不可用",
     "viewImage": "查看图片",

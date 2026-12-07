@@ -1,3 +1,4 @@
+import { documentZoomShortcut } from 'common/windowZoom'
 import path from 'path'
 import { BrowserWindow, dialog, ipcMain } from 'electron'
 import type { BrowserWindowConstructorOptions } from 'electron'
@@ -5,8 +6,8 @@ import log from 'electron-log'
 import { isChildOfDirectory } from 'common/filesystem/paths'
 import BaseWindow, { WindowLifecycle, WindowType } from './base'
 import type Accessor from '../app/accessor'
-import { zoomIn, zoomOut } from './utils'
-import { TITLE_BAR_HEIGHT, editorWinOptions, isLinux, isOsx } from '../config'
+import { resetZoom, zoomIn, zoomOut } from './utils'
+import { TITLE_BAR_HEIGHT, editorWinOptions, isLinux, isOsx, isWindows } from '../config'
 import { showEditorContextMenu } from '../contextMenu/editor'
 import type { TabOptions } from '@shared/types/files'
 import { ProjectRoots, resolveExistingPath } from './projectRoots'
@@ -69,7 +70,11 @@ class EditorWindow extends BaseWindow {
     if (isLinux) winOptions.icon = path.join(process.cwd(), 'static', 'logo-96px.png')
     const { titleBarStyle, theme, sourceCodeModeEnabled } = preferences.getAll()
 
-    if (!isOsx) {
+    if (isWindows) {
+      winOptions.frame = true
+      winOptions.titleBarStyle = 'hidden'
+      winOptions.titleBarOverlay = { color: '#00000000', symbolColor: '#777777', height: 42 }
+    } else if (!isOsx) {
       winOptions.titleBarStyle = 'default'
       if (titleBarStyle === 'native') {
         winOptions.frame = true
@@ -79,6 +84,16 @@ class EditorWindow extends BaseWindow {
     winOptions.backgroundColor = this._getPreferredBackgroundColor(theme)
 
     const win = (this.browserWindow = new BrowserWindow(winOptions))
+
+    win.webContents.on('before-input-event', (event, input) => {
+      if (input.type !== 'keyDown') return
+      const direction = documentZoomShortcut(input, isOsx ? input.meta && !input.control : input.control && !input.meta)
+      if (!direction) return
+      event.preventDefault()
+      if (direction === 'reset') resetZoom(win)
+      else if (direction === 'out') zoomOut(win)
+      else zoomIn(win)
+    })
 
     this.id = win.id
     host.registerEditor(this)

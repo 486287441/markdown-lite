@@ -11,7 +11,6 @@
       "newTab": "Nieuw tabblad",
       "newWindow": "Nieuw venster",
       "openFile": "Bestand openen...",
-      "openFolder": "Map openen...",
       "openRecent": "Recent geopend",
       "openRecentMore": "Recente items doorzoeken...",
       "clearRecentlyUsed": "Recent gewist",
@@ -20,13 +19,6 @@
       "autoSave": "Automatisch opslaan",
       "moveTo": "Verplaatsen naar",
       "rename": "Hernoemen",
-      "export": "Exporteren",
-      "exportHtml": "Exporteren als HTML",
-      "exportPdf": "Exporteren als PDF",
-      "convertWithPandoc": "Converteren met Pandoc",
-      "import": "Importeren",
-      "print": "Afdrukken",
-      "closeTab": "Tabblad sluiten",
       "closeWindow": "Venster sluiten",
       "quit": "Afsluiten",
       "preferences": "Voorkeuren",
@@ -97,15 +89,11 @@
       "askQuestion": "Vraag stellen",
       "reportBug": "Bug melden",
       "viewSource": "Broncode bekijken",
-      "followUs": "Volg ons",
-      "support": "Steun MarkText",
       "license": "Licentie",
-      "about": "Over",
       "checkUpdates": "Controleer op updates"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "Over MarkText",
       "checkUpdates": "Controleer op updates...",
       "preferences": "Voorkeuren",
       "services": "Diensten",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "Weergave",
-      "toggleSidebar": "Zijbalk in-/uitschakelen",
-      "toggleTabbar": "Tabbalk in-/uitschakelen",
       "commandPalette": "Opdrachtpalet",
       "sourceCodeMode": "Broncodeweergave",
-      "typewriterMode": "Typemachinestand",
-      "focusMode": "Focusstand",
       "toggleTableOfContents": "Inhoudsopgave tonen",
       "reloadImages": "Afbeeldingen herladen",
       "showDeveloperTools": "Ontwikkelaarshulpmiddelen tonen",
@@ -409,7 +393,6 @@
     "title": "Voorkeuren",
     "learnMore": "Meer informatie over {name}",
     "search": {
-      "placeholder": "Voorkeuren zoeken..."
     },
     "categories": {
       "general": "Algemeen",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "Gemaakt met <3 door GitHub-bijdragers"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "Weet je zeker dat je \"{name}\" naar de prullenbak wilt verplaatsen?",
     "cancel": "Annuleren",
-    "changesWillBeLost": "Wijzigingen gaan verloren",
     "close": "Sluiten",
-    "dontSave": "Niet opslaan",
     "fileExists": "Bestand bestaat al: {filename}",
     "importWarning": "Importwaarschuwing",
     "installPandoc": "Pandoc is niet gevonden. Installeer het, of stel de omgevingsvariabele MARKTEXT_PANDOC in op het pad naar het pandoc-programma en herstart MarkText.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…en nog {count}",
     "replace": "Vervangen",
     "save": "Opslaan",
-    "saveChanges": "Wijzigingen opslaan",
     "unsafeFileTitle": "Mogelijk onveilig bestand",
     "unsafeFileMessage": "Deze link opent een bestand dat code kan uitvoeren",
     "unsafeFileDetail": "\"{name}\" is een uitvoerbaar bestand of script. Het openen kan programma's op je computer uitvoeren. Ga alleen door als je dit document vertrouwt.",
@@ -990,9 +968,6 @@
       "failed": "{type}-export mislukt"
     },
     "insertTable": {
-      "title": "Tabel invoegen",
-      "rows": "Rijen",
-      "columns": "Kolommen"
     },
     "mediaViewer": {
       "title": "Voorbeeld",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "Spellingcontrole uitgeschakeld fout",
-      "errorSwitchingLanguage": "Fout bij wisselen van spellingcontroletaal {languageCode}",
-      "languageMissing": "Spellingcontroletaal ontbreekt {languageCode}",
-      "switchError": "Spellingcontrole wisselfout voor {languageCode}, {error}",
-      "title": "Spellingcontrole"
     },
     "tabs": {
       "close": "{name} sluiten",
@@ -1038,7 +1008,6 @@
     "defaultNote": "Geldt voor bestaande bestanden die vanaf nu worden geopend. Nieuwe documenten blijven bewerkbaar.",
     "unsaved": "De leesmodus is ingeschakeld. Niet-opgeslagen wijzigingen blijven behouden en automatisch opslaan is gepauzeerd.",
     "failed": "De documentmodus kon niet worden gewijzigd",
-    "closeSave": "Overschakelen naar bewerkingsmodus en opslaan",
     "exportSource": "Kies een andere exportbestemming dan het bronbestand.",
     "unavailable": "Niet beschikbaar in leesmodus",
     "viewImage": "Afbeelding bekijken",

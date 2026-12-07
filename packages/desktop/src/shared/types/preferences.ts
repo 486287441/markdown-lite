@@ -27,6 +27,7 @@ export type UserPreferencesPatch = Partial<UserPreferences>
 
 /** Validated complete preferences, including defaults for omitted persisted keys. */
 export interface UserPreferences extends RecoveryPreferences {
+  defaultMarkdownAsked: boolean
   autoSave: boolean
   autoSaveDelay: number
   titleBarStyle: 'custom' | 'native'

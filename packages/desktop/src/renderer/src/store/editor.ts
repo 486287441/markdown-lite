@@ -1,4 +1,3 @@
-import { stepWindowZoom } from 'common/windowZoom'
 import equal from 'deep-equal'
 import { adjustTrailingNewlines } from '@/util/markdown'
 import { prepareReading, applyReadOnly } from '../services/documentMode'
@@ -1429,9 +1428,8 @@ export const useEditorStore = defineStore('editor', {
 
     LISTEN_WINDOW_ZOOM(): void {
       window.electron.ipcRenderer.on('mt::window-zoom', (_, zoomFactor) => {
-        this.EDIT_ZOOM(typeof zoomFactor === 'number'
-          ? zoomFactor
-          : stepWindowZoom(usePreferencesStore().zoom, zoomFactor))
+        if (typeof zoomFactor === 'number') this.EDIT_ZOOM(zoomFactor)
+        else bus.emit('document-zoom-step', zoomFactor)
       })
       bus.on('mt::window-zoom', (zoomFactor) => {
         this.EDIT_ZOOM(zoomFactor as number)

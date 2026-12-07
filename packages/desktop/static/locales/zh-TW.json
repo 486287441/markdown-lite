@@ -11,7 +11,6 @@
       "newTab": "新建標籤頁",
       "newWindow": "新建視窗",
       "openFile": "開啟檔案…",
-      "openFolder": "開啟資料夾…",
       "openRecent": "開啟最近使用",
       "openRecentMore": "搜尋最近使用...",
       "clearRecentlyUsed": "清除最近使用",
@@ -20,13 +19,6 @@
       "autoSave": "自動儲存",
       "moveTo": "移動到",
       "rename": "重新命名",
-      "export": "匯出",
-      "exportHtml": "匯出為 HTML",
-      "exportPdf": "匯出為 PDF",
-      "convertWithPandoc": "使用 Pandoc 轉換",
-      "import": "匯入",
-      "print": "列印",
-      "closeTab": "關閉標籤頁",
       "closeWindow": "關閉視窗",
       "quit": "退出",
       "preferences": "偏好設定",
@@ -97,15 +89,11 @@
       "askQuestion": "提問",
       "reportBug": "回報錯誤",
       "viewSource": "檢視原始碼",
-      "followUs": "關注我們",
-      "support": "支持 MarkText",
       "license": "授權條款",
-      "about": "關於",
       "checkUpdates": "檢查更新"
     },
     "marktext": {
       "title": "關於",
-      "about": "關於 MarkText",
       "checkUpdates": "檢查更新…",
       "preferences": "偏好設定",
       "services": "服務",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "檢視",
-      "toggleSidebar": "切換側邊欄",
-      "toggleTabbar": "切換標籤欄",
       "commandPalette": "命令面板",
       "sourceCodeMode": "原始碼模式",
-      "typewriterMode": "打字機模式",
-      "focusMode": "專注模式",
       "toggleTableOfContents": "顯示目錄",
       "reloadImages": "重新載入圖片",
       "showDeveloperTools": "顯示開發者工具",
@@ -409,7 +393,6 @@
     "title": "偏好設定",
     "learnMore": "了解更多：{name}",
     "search": {
-      "placeholder": "搜尋偏好設定…"
     },
     "categories": {
       "general": "一般",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "版權貢獻者"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "確定要將「{name}」移到垃圾桶嗎？",
     "cancel": "取消",
-    "changesWillBeLost": "變更將遺失",
     "close": "關閉",
-    "dontSave": "不儲存",
     "fileExists": "檔案已存在：{filename}",
     "importWarning": "匯入警告",
     "installPandoc": "找不到 Pandoc。請先安裝，或將環境變數 MARKTEXT_PANDOC 設為 pandoc 執行檔的路徑後重新啟動 MarkText.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…另有 {count} 條",
     "replace": "取代",
     "save": "儲存",
-    "saveChanges": "儲存變更",
     "unsafeFileTitle": "潛在不安全的檔案",
     "unsafeFileMessage": "此連結將開啟一個可執行程式碼的檔案",
     "unsafeFileDetail": "「{name}」是可執行檔或指令碼檔案。開啟它可能會在你的電腦上執行程式。請僅在信任此文件時繼續。",
@@ -990,9 +968,6 @@
       "failed": "{type} 匯出失敗"
     },
     "insertTable": {
-      "title": "插入表格",
-      "rows": "列",
-      "columns": "欄"
     },
     "mediaViewer": {
       "title": "預覽",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "拼字檢查停用錯誤",
-      "errorSwitchingLanguage": "切換拼字檢查語言時發生錯誤 {languageCode}",
-      "languageMissing": "拼字檢查語言缺失 {languageCode}",
-      "switchError": "{languageCode} 拼字檢查切換錯誤，{error}",
-      "title": "拼字檢查"
     },
     "tabs": {
       "close": "關閉 {name}",
@@ -1038,7 +1008,6 @@
     "defaultNote": "僅套用至之後開啟的既有檔案；新建文件仍可編輯。",
     "unsaved": "已進入閱讀模式，尚未儲存的變更已保留，自動儲存已暫停。",
     "failed": "無法切換文件模式",
-    "closeSave": "切換至編輯模式並儲存",
     "exportSource": "請選擇與來源檔案不同的匯出位置。",
     "unavailable": "閱讀模式下無法使用",
     "viewImage": "檢視圖片",

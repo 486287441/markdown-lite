@@ -11,7 +11,6 @@
       "newTab": "Nouvel onglet",
       "newWindow": "Nouvelle fenêtre",
       "openFile": "Ouvrir un fichier...",
-      "openFolder": "Ouvrir un dossier...",
       "openRecent": "Ouvrir récent",
       "openRecentMore": "Rechercher dans les récents...",
       "clearRecentlyUsed": "Effacer les récents",
@@ -20,13 +19,6 @@
       "autoSave": "Enregistrement automatique",
       "moveTo": "Déplacer vers",
       "rename": "Renommer",
-      "export": "Exporter",
-      "exportHtml": "Exporter en HTML",
-      "exportPdf": "Exporter en PDF",
-      "convertWithPandoc": "Convertir avec Pandoc",
-      "import": "Importer",
-      "print": "Imprimer",
-      "closeTab": "Fermer l'onglet",
       "closeWindow": "Fermer la fenêtre",
       "quit": "Quitter",
       "preferences": "Préférences",
@@ -97,15 +89,11 @@
       "askQuestion": "Poser une question",
       "reportBug": "Signaler un bug",
       "viewSource": "Voir le code source",
-      "followUs": "Suivez-nous",
-      "support": "Soutenir MarkText",
       "license": "Licence",
-      "about": "À propos",
       "checkUpdates": "Vérifier les mises à jour"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "À propos de MarkText",
       "checkUpdates": "Vérifier les mises à jour...",
       "preferences": "Préférences",
       "services": "Services",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "Affichage",
-      "toggleSidebar": "Basculer la barre latérale",
-      "toggleTabbar": "Basculer la barre d'onglets",
       "commandPalette": "Palette de commandes",
       "sourceCodeMode": "Mode code source",
-      "typewriterMode": "Mode machine à écrire",
-      "focusMode": "Mode focus",
       "toggleTableOfContents": "Afficher la table des matières",
       "reloadImages": "Recharger les images",
       "showDeveloperTools": "Afficher les outils de développement",
@@ -409,7 +393,6 @@
     "title": "Préférences",
     "learnMore": "En savoir plus sur {name}",
     "search": {
-      "placeholder": "Rechercher dans les préférences..."
     },
     "categories": {
       "general": "Général",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "Contributeurs aux droits d'auteur"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "Voulez-vous vraiment déplacer « {name} » vers la corbeille ?",
     "cancel": "Annuler",
-    "changesWillBeLost": "Les modifications seront perdues",
     "close": "Fermer",
-    "dontSave": "Ne pas enregistrer",
     "fileExists": "Le fichier existe déjà : {filename}",
     "importWarning": "Avertissement d'importation",
     "installPandoc": "Pandoc est introuvable. Installez-le, ou définissez la variable d'environnement MARKTEXT_PANDOC sur le chemin du binaire pandoc, puis redémarrez MarkText.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…et {count} de plus",
     "replace": "Remplacer",
     "save": "Enregistrer",
-    "saveChanges": "Enregistrer les modifications",
     "unsafeFileTitle": "Fichier potentiellement dangereux",
     "unsafeFileMessage": "Ce lien ouvre un fichier pouvant exécuter du code",
     "unsafeFileDetail": "« {name} » est un fichier exécutable ou un script. L’ouvrir pourrait exécuter des programmes sur votre ordinateur. Ne continuez que si vous faites confiance à ce document.",
@@ -990,9 +968,6 @@
       "failed": "Échec de l'exportation {type}"
     },
     "insertTable": {
-      "title": "Insérer un tableau",
-      "rows": "Lignes",
-      "columns": "Colonnes"
     },
     "mediaViewer": {
       "title": "Aperçu",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "Erreur de désactivation de la vérification orthographique",
-      "errorSwitchingLanguage": "Erreur lors du changement de langue du correcteur {languageCode}",
-      "languageMissing": "Langue du correcteur manquante {languageCode}",
-      "switchError": "Erreur de changement du correcteur pour {languageCode}, {error}",
-      "title": "Vérification orthographique"
     },
     "tabs": {
       "close": "Fermer {name}",
@@ -1038,7 +1008,6 @@
     "defaultNote": "S’applique aux fichiers existants ouverts à partir de maintenant. Les nouveaux documents restent modifiables.",
     "unsaved": "Le mode lecture est activé. Les modifications non enregistrées sont conservées et l’enregistrement automatique est suspendu.",
     "failed": "Impossible de changer le mode du document",
-    "closeSave": "Passer en mode édition et enregistrer",
     "exportSource": "Choisissez une destination d’exportation différente du fichier source.",
     "unavailable": "Indisponible en mode lecture",
     "viewImage": "Afficher l’image",

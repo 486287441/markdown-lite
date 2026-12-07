@@ -1,7 +1,5 @@
 import type { RouteRecordRaw } from 'vue-router'
 import App from '@/pages/app.vue'
-import Preference from '@/pages/preference.vue'
-import CategoryPage from '@/prefComponents/categoryPage.vue'
 import { preferenceCategories } from '@/prefComponents/categories'
 
 const parseSettingsPage = (type: string | null | undefined): string => {
@@ -17,13 +15,13 @@ const routes = (type: string | null | undefined): RouteRecordRaw[] => [
   { path: '/editor', component: App },
   {
     path: '/preference',
-    component: Preference,
+    component: () => import('@/pages/preference.vue'),
     children: [
       { path: '', redirect: '/preference/general' },
       ...preferenceCategories.map(category => ({
         path: category.id,
         name: category.id,
-        component: CategoryPage,
+        component: () => import('@/prefComponents/categoryPage.vue'),
         props: { category: category.id }
       })),
       { path: ':pathMatch(.*)*', redirect: '/preference/general' }

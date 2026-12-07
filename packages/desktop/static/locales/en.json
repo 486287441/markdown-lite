@@ -11,7 +11,6 @@
       "newTab": "New Tab",
       "newWindow": "New Window",
       "openFile": "Open File...",
-      "openFolder": "Open Folder...",
       "openRecent": "Open Recent",
       "openRecentMore": "Search Recent...",
       "clearRecentlyUsed": "Clear Recently Used",
@@ -20,13 +19,6 @@
       "autoSave": "Auto Save",
       "moveTo": "Move To",
       "rename": "Rename",
-      "export": "Export",
-      "exportHtml": "Export as HTML",
-      "exportPdf": "Export as PDF",
-      "convertWithPandoc": "Convert with Pandoc",
-      "import": "Import",
-      "print": "Print",
-      "closeTab": "Close Tab",
       "closeWindow": "Close Window",
       "quit": "Quit",
       "preferences": "Preferences",
@@ -97,15 +89,11 @@
       "askQuestion": "Ask Question",
       "reportBug": "Report Bug",
       "viewSource": "View Source",
-      "followUs": "Follow Us",
-      "support": "Support MarkText",
       "license": "License",
-      "about": "About",
       "checkUpdates": "Check for Updates"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "About MarkText",
       "checkUpdates": "Check for Updates...",
       "preferences": "Preferences",
       "services": "Services",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "View",
-      "toggleSidebar": "Toggle Sidebar",
-      "toggleTabbar": "Toggle Tabbar",
       "commandPalette": "Command Palette",
       "sourceCodeMode": "Source Code Mode",
-      "typewriterMode": "Typewriter Mode",
-      "focusMode": "Focus Mode",
       "toggleTableOfContents": "Show Table of Contents",
       "reloadImages": "Reload Images",
       "showDeveloperTools": "Show Developer Tools",
@@ -409,7 +393,6 @@
     "title": "Preferences",
     "learnMore": "Learn more about {name}",
     "search": {
-      "placeholder": "Search preferences..."
     },
     "categories": {
       "general": "General",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "Made with <3 by Github Contributors"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "Are you sure you want to move \"{name}\" to trash?",
     "cancel": "Cancel",
-    "changesWillBeLost": "Changes will be lost",
     "close": "Close",
-    "dontSave": "Don't Save",
     "fileExists": "File exists {filename}",
     "importWarning": "Import warning",
     "installPandoc": "Pandoc was not found. Install it, or set the MARKTEXT_PANDOC environment variable to the pandoc binary and restart MarkText.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…and {count} more",
     "replace": "Replace",
     "save": "Save",
-    "saveChanges": "Save changes",
     "unsafeFileTitle": "Potentially unsafe file",
     "unsafeFileMessage": "This link opens a file that can run code",
     "unsafeFileDetail": "\"{name}\" is an executable or script file. Opening it may run programs on your computer. Only continue if you trust this document.",
@@ -990,9 +968,6 @@
       "failed": "{type} export failed"
     },
     "insertTable": {
-      "title": "Insert Table",
-      "rows": "Rows",
-      "columns": "Columns"
     },
     "mediaViewer": {
       "title": "Preview",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "Spellcheck disabled error",
-      "errorSwitchingLanguage": "Error switching spellcheck language {languageCode}",
-      "languageMissing": "Spellcheck language missing {languageCode}",
-      "switchError": "Spellcheck switch error for {languageCode}, {error}",
-      "title": "Spellcheck"
     },
     "tabs": {
       "close": "Close {name}",
@@ -1038,7 +1008,6 @@
     "defaultNote": "Applies to existing files opened from now on. New documents remain editable.",
     "unsaved": "Reading Mode is on. Unsaved changes are retained and auto-save is paused.",
     "failed": "Could not switch document mode",
-    "closeSave": "Switch to Edit Mode and Save",
     "exportSource": "Choose an export destination other than the source file.",
     "unavailable": "Unavailable in Reading Mode",
     "viewImage": "View Image",

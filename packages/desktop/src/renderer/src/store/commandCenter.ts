@@ -21,6 +21,7 @@ type Root = { subcommands: Command[] }
 export const useCommandCenterStore = defineStore('commandCenter', () => {
   const activeKeybindings = shallowRef<Readonly<Record<string, string>>>({})
   const registeredCommands = new Map<string, Command>()
+  let palettePreparation: Promise<void> | undefined
   const rootCommand = ref<Root>(
     new RootCommand(staticCommands.filter((command) => isMinimalEditorCommand(command.id))) as Root
   )
@@ -46,7 +47,7 @@ export const useCommandCenterStore = defineStore('commandCenter', () => {
 
   function UPDATE_KEYBINDINGS(bindings: Readonly<Record<string, string>>): void {
     activeKeybindings.value = { ...bindings }
-    applyShortcuts()
+    if (palettePreparation) applyShortcuts()
   }
 
   async function refreshCommands(): Promise<void> {
@@ -69,18 +70,28 @@ export const useCommandCenterStore = defineStore('commandCenter', () => {
     )
   }
 
-  async function LISTEN_COMMAND_CENTER_BUS(): Promise<void> {
+  function PREPARE_PALETTE(): Promise<void> {
+    palettePreparation ??= refreshCommands().catch((error: unknown) => {
+      palettePreparation = undefined
+      throw error
+    })
+    return palettePreparation
+  }
+
+  function LISTEN_COMMAND_CENTER_BUS(): void {
     window.electron.ipcRenderer.on('mt::keybindings-response', (_e, keybindingMap) => {
       UPDATE_KEYBINDINGS(keybindingMap)
     })
     window.electron.ipcRenderer.send('mt::request-keybindings')
 
     bus.on('language-changed', async() => {
-      await refreshCommands()
+      if (!palettePreparation) return
+      palettePreparation = undefined
+      await PREPARE_PALETTE()
     })
 
     bus.on('cmd::sort-commands', () => {
-      SORT_COMMANDS()
+      if (palettePreparation) SORT_COMMANDS()
     })
 
     bus.on('cmd::register-command', (command: unknown) => {
@@ -93,7 +104,6 @@ export const useCommandCenterStore = defineStore('commandCenter', () => {
     window.electron.ipcRenderer.on('mt::execute-command-by-id', (_e, commandId) => {
       executeCommand(rootCommand.value, String(commandId))
     })
-    await refreshCommands()
   }
 
   return {
@@ -103,7 +113,8 @@ export const useCommandCenterStore = defineStore('commandCenter', () => {
     UPDATE_KEYBINDINGS,
     REGISTER_COMMAND,
     SORT_COMMANDS,
-    LISTEN_COMMAND_CENTER_BUS
+    LISTEN_COMMAND_CENTER_BUS,
+    PREPARE_PALETTE
   }
 })
 

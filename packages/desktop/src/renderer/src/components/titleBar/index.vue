@@ -11,11 +11,11 @@
         { 'tabs-visible': showTabBar },
         { frameless: titleBarStyle === 'custom' },
         { 'reader-title-bar': currentFile },
-        { isOsx: isOsx }
+        { isOsx: isOsx, 'native-caption': platform === 'win32' }
       ]"
     >
       <div
-        v-if="titleBarStyle !== 'native' || isOsx"
+        v-if="titleBarStyle !== 'native' || isOsx || platform === 'win32'"
         class="title"
         @dblclick.stop="toggleMaxmizeOnMacOS"
       >
@@ -29,17 +29,6 @@
         </span>
       </div>
       <template v-if="currentFile">
-        <button
-          type="button"
-          class="plain-button reader-action reader-outline title-no-drag"
-          :aria-label="t('menu.view.toggleTableOfContents')"
-          :title="t('menu.view.toggleTableOfContents')"
-          :aria-expanded="showToc"
-          aria-controls="document-outline-tree"
-          @click.stop="layoutStore.TOGGLE_LAYOUT_ENTRY('showToc')"
-        >
-          <List aria-hidden="true" />
-        </button>
         <button
           type="button"
           class="plain-button reader-action reader-settings title-no-drag"
@@ -66,7 +55,7 @@
         </button>
       </div>
       <div
-        v-if="titleBarStyle === 'custom' && !isFullScreen && !isOsx"
+        v-if="titleBarStyle === 'custom' && !isFullScreen && !isOsx && platform !== 'win32'"
         class="right-toolbar window-controls"
         :class="[{ 'title-no-drag': titleBarStyle === 'custom' }]"
       >
@@ -146,7 +135,7 @@ import { isMac as isOsxPlatform } from '@/util'
 import { buildWindowTitle } from './windowTitle'
 import { useEditorStore } from '@/store/editor'
 import { useI18n } from 'vue-i18n'
-import { List, Setting } from '@element-plus/icons-vue'
+import { Setting } from '@element-plus/icons-vue'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 
 interface ProjectInfo {
@@ -194,7 +183,7 @@ onMounted(async () => {
 })
 
 const { titleBarStyle } = storeToRefs(preferencesStore)
-const { showTabBar, showToc } = storeToRefs(layoutStore)
+const { showTabBar } = storeToRefs(layoutStore)
 
 const showCustomTitleBar = computed(() => {
   return titleBarStyle.value === 'custom' && !isOsx
@@ -298,14 +287,13 @@ onBeforeUnmount(() => {
   top: 0;
   right: 0;
   z-index: 2;
-  transition: color 0.4s ease-in-out;
   cursor: default;
 }
 .active {
   color: var(--editorColor);
 }
 .reader-title-bar {
-  background: color-mix(in srgb, var(--editorBgColor) 94%, var(--editorColor));
+  background: color-mix(in srgb, var(--editorBgColor) 96%, var(--editorColor));
 }
 .reader-filename {
   min-width: 0;
@@ -318,30 +306,33 @@ onBeforeUnmount(() => {
   top: 50%;
   transform: translateY(-50%);
   display: grid;
-  width: 36px;
-  height: 32px;
+  width: 30px;
+  height: 28px;
   place-items: center;
   color: var(--editorColor);
   border-radius: 5px;
 }
 .reader-action svg {
-  width: 19px;
-  height: 19px;
+  width: 16px;
+  height: 16px;
 }
 .reader-action:hover {
   background: var(--sideBarItemHoverBgColor);
 }
-.reader-outline {
-  left: 12px;
-}
-.reader-title-bar.isOsx .reader-outline {
-  left: 78px;
-}
 .reader-settings {
-  right: 12px;
+  right: 10px;
 }
-.reader-title-bar.frameless:not(.isOsx) .reader-settings {
+.reader-title-bar.frameless:not(.isOsx, .native-caption) .reader-settings {
   right: 148px;
+}
+.native-caption {
+  --caption-inset: calc(100% - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100% - 138px)));
+}
+.native-caption .reader-settings {
+  right: calc(var(--caption-inset) + 8px);
+}
+.native-caption .title {
+  padding-inline: calc(var(--caption-inset) + 48px);
 }
 img {
   height: 90%;
@@ -349,15 +340,11 @@ img {
   vertical-align: top;
 }
 .title {
-  padding: 0 190px;
+  padding-inline: clamp(96px, 17vw, 152px);
   height: 100%;
   line-height: var(--titleBarHeight);
-  font-size: 14px;
+  font-size: 13px;
   text-align: center;
-  transition: all 0.25s ease-in-out;
-  & .filename {
-    transition: all 0.25s ease-in-out;
-  }
   &::after {
     content: '';
     position: absolute;

@@ -11,7 +11,6 @@
       "newTab": "Nowa karta",
       "newWindow": "Nowe okno",
       "openFile": "Otwórz plik...",
-      "openFolder": "Otwórz folder...",
       "openRecent": "Otwórz ostatnie",
       "openRecentMore": "Szukaj w ostatnich...",
       "clearRecentlyUsed": "Wyczyść ostatnio używane",
@@ -20,13 +19,6 @@
       "autoSave": "Autozapis",
       "moveTo": "Przenieś do",
       "rename": "Zmień nazwę",
-      "export": "Eksportuj",
-      "exportHtml": "Eksportuj jako HTML",
-      "exportPdf": "Eksportuj jako PDF",
-      "convertWithPandoc": "Konwertuj za pomocą Pandoc",
-      "import": "Importuj",
-      "print": "Drukuj",
-      "closeTab": "Zamknij kartę",
       "closeWindow": "Zamknij okno",
       "quit": "Zakończ",
       "preferences": "Preferencje",
@@ -97,15 +89,11 @@
       "askQuestion": "Zadaj pytanie",
       "reportBug": "Zgłoś błąd",
       "viewSource": "Kod źródłowy",
-      "followUs": "Obserwuj nas",
-      "support": "Wesprzyj MarkText",
       "license": "Licencja",
-      "about": "O programie",
       "checkUpdates": "Sprawdź aktualizacje"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "O programie MarkText",
       "checkUpdates": "Sprawdź aktualizacje...",
       "preferences": "Preferencje",
       "services": "Usługi",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "Widok",
-      "toggleSidebar": "Przełącz pasek boczny",
-      "toggleTabbar": "Przełącz pasek kart",
       "commandPalette": "Paleta poleceń",
       "sourceCodeMode": "Tryb kodu źródłowego",
-      "typewriterMode": "Tryb maszyny do pisania",
-      "focusMode": "Tryb skupienia",
       "toggleTableOfContents": "Pokaż spis treści",
       "reloadImages": "Wczytaj ponownie obrazy",
       "showDeveloperTools": "Pokaż narzędzia deweloperskie",
@@ -409,7 +393,6 @@
     "title": "Preferencje",
     "learnMore": "Dowiedz się więcej o {name}",
     "search": {
-      "placeholder": "Szukaj w preferencjach..."
     },
     "categories": {
       "general": "Ogólne",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "Stworzone z <3 przez współtwórców z GitHuba"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "Czy na pewno chcesz przenieść „{name}” do kosza?",
     "cancel": "Anuluj",
-    "changesWillBeLost": "Zmiany zostaną utracone",
     "close": "Zamknij",
-    "dontSave": "Nie zapisuj",
     "fileExists": "Plik istnieje {filename}",
     "importWarning": "Ostrzeżenie importu",
     "installPandoc": "Nie znaleziono programu Pandoc. Zainstaluj go lub ustaw zmienną środowiskową MARKTEXT_PANDOC na ścieżkę do pliku wykonywalnego pandoc i uruchom ponownie MarkText.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…i {count} więcej",
     "replace": "Zastąp",
     "save": "Zapisz",
-    "saveChanges": "Zapisz zmiany",
     "unsafeFileTitle": "Potencjalnie niebezpieczny plik",
     "unsafeFileMessage": "Ten link otwiera plik, który może uruchomić kod",
     "unsafeFileDetail": "„{name}” jest plikiem wykonywalnym lub skryptem. Jego otwarcie może uruchomić programy na Twoim komputerze. Kontynuuj tylko wtedy, gdy ufasz temu dokumentowi.",
@@ -990,9 +968,6 @@
       "failed": "Eksport {type} nie powiódł się"
     },
     "insertTable": {
-      "title": "Wstaw tabelę",
-      "rows": "Wiersze",
-      "columns": "Kolumny"
     },
     "mediaViewer": {
       "title": "Podgląd",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "Sprawdzanie pisowni jest wyłączone",
-      "errorSwitchingLanguage": "Błąd przełączania języka sprawdzania pisowni {languageCode}",
-      "languageMissing": "Brak języka sprawdzania pisowni {languageCode}",
-      "switchError": "Błąd przełączania sprawdzania pisowni dla {languageCode}, {error}",
-      "title": "Sprawdzanie pisowni"
     },
     "tabs": {
       "close": "Zamknij {name}",
@@ -1038,7 +1008,6 @@
     "defaultNote": "Dotyczy istniejących plików otwieranych od teraz. Nowe dokumenty pozostają edytowalne.",
     "unsaved": "Tryb czytania jest włączony. Niezapisane zmiany są zachowane, a autozapis jest wstrzymany.",
     "failed": "Nie udało się przełączyć trybu dokumentu",
-    "closeSave": "Przełącz na tryb edycji i zapisz",
     "exportSource": "Wybierz miejsce eksportu inne niż plik źródłowy.",
     "unavailable": "Niedostępne w trybie czytania",
     "viewImage": "Pokaż obraz",

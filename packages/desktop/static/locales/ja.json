@@ -11,7 +11,6 @@
       "newTab": "新しいタブ",
       "newWindow": "新しいウィンドウ",
       "openFile": "ファイルを開く...",
-      "openFolder": "フォルダーを開く...",
       "openRecent": "最近使ったファイル",
       "openRecentMore": "最近使った項目を検索...",
       "clearRecentlyUsed": "最近使ったファイルをクリア",
@@ -20,13 +19,6 @@
       "autoSave": "自動保存",
       "moveTo": "移動",
       "rename": "名前の変更",
-      "export": "エクスポート",
-      "exportHtml": "HTML としてエクスポート",
-      "exportPdf": "PDF としてエクスポート",
-      "convertWithPandoc": "Pandoc で変換",
-      "import": "インポート",
-      "print": "印刷",
-      "closeTab": "タブを閉じる",
       "closeWindow": "ウィンドウを閉じる",
       "quit": "終了",
       "preferences": "環境設定",
@@ -97,15 +89,11 @@
       "askQuestion": "質問する",
       "reportBug": "バグの報告",
       "viewSource": "ソースコードの表示",
-      "followUs": "フォローする",
-      "support": "MarkText を支援",
       "license": "ライセンス",
-      "about": "バージョン情報",
       "checkUpdates": "更新の確認"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "MarkText について",
       "checkUpdates": "更新の確認...",
       "preferences": "環境設定",
       "services": "サービス",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "表示",
-      "toggleSidebar": "サイドバーの切り替え",
-      "toggleTabbar": "タブバーの切り替え",
       "commandPalette": "コマンドパレット",
       "sourceCodeMode": "ソースコードモード",
-      "typewriterMode": "タイプライターモード",
-      "focusMode": "フォーカスモード",
       "toggleTableOfContents": "目次を表示",
       "reloadImages": "画像の再読み込み",
       "showDeveloperTools": "開発者ツールの表示",
@@ -409,7 +393,6 @@
     "title": "環境設定",
     "learnMore": "{name} の詳細",
     "search": {
-      "placeholder": "設定の検索..."
     },
     "categories": {
       "general": "一般",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "著作権貢献者"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "「{name}」をごみ箱に移動しますか？",
     "cancel": "キャンセル",
-    "changesWillBeLost": "変更が失われます",
     "close": "閉じる",
-    "dontSave": "保存しない",
     "fileExists": "ファイルが既に存在します: {filename}",
     "importWarning": "インポート警告",
     "installPandoc": "Pandoc が見つかりません。インストールするか、環境変数 MARKTEXT_PANDOC に pandoc の実行ファイルのパスを設定して MarkText を再起動してください。",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…ほか {count} 件",
     "replace": "置換",
     "save": "保存",
-    "saveChanges": "変更を保存",
     "unsafeFileTitle": "安全でない可能性のあるファイル",
     "unsafeFileMessage": "このリンクはコードを実行できるファイルを開きます",
     "unsafeFileDetail": "「{name}」は実行可能ファイルまたはスクリプトファイルです。開くとコンピューター上でプログラムが実行される可能性があります。この文書を信頼できる場合のみ続行してください。",
@@ -990,9 +968,6 @@
       "failed": "{type} エクスポートに失敗しました"
     },
     "insertTable": {
-      "title": "表を挿入",
-      "rows": "行",
-      "columns": "列"
     },
     "mediaViewer": {
       "title": "プレビュー",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "スペルチェックの無効化エラー",
-      "errorSwitchingLanguage": "スペルチェック言語の切り替えエラー {languageCode}",
-      "languageMissing": "スペルチェック言語が見つかりません {languageCode}",
-      "switchError": "{languageCode} のスペルチェック切り替えエラー、{error}",
-      "title": "スペルチェック"
     },
     "tabs": {
       "close": "{name} を閉じる",
@@ -1038,7 +1008,6 @@
     "defaultNote": "今後開く既存のファイルに適用されます。新規ドキュメントは引き続き編集できます。",
     "unsaved": "閲覧モードになりました。未保存の変更は保持され、自動保存は一時停止しています。",
     "failed": "ドキュメントのモードを切り替えられませんでした",
-    "closeSave": "編集モードに切り替えて保存",
     "exportSource": "元のファイルとは別の場所にエクスポートしてください。",
     "unavailable": "閲覧モードでは使用できません",
     "viewImage": "画像を表示",

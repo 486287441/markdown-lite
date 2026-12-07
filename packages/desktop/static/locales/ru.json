@@ -11,7 +11,6 @@
       "newTab": "Новая вкладка",
       "newWindow": "Новое окно",
       "openFile": "Открыть файл...",
-      "openFolder": "Открыть папку...",
       "openRecent": "Недавние",
       "openRecentMore": "Поиск в недавних...",
       "clearRecentlyUsed": "Очистить недавние",
@@ -20,13 +19,6 @@
       "autoSave": "Автосохранение",
       "moveTo": "Переместить в",
       "rename": "Переименовать",
-      "export": "Экспорт",
-      "exportHtml": "Экспорт в HTML",
-      "exportPdf": "Экспорт в PDF",
-      "convertWithPandoc": "Конвертировать через Pandoc",
-      "import": "Импорт",
-      "print": "Печать",
-      "closeTab": "Закрыть вкладку",
       "closeWindow": "Закрыть окно",
       "quit": "Выход",
       "preferences": "Настройки",
@@ -97,15 +89,11 @@
       "askQuestion": "Задать вопрос",
       "reportBug": "Сообщить об ошибке",
       "viewSource": "Исходный код",
-      "followUs": "Подписаться на нас",
-      "support": "Поддержать MarkText",
       "license": "Лицензия",
-      "about": "О программе",
       "checkUpdates": "Проверить обновления"
     },
     "marktext": {
       "title": "MarkText",
-      "about": "О MarkText",
       "checkUpdates": "Проверить обновления...",
       "preferences": "Настройки",
       "services": "Службы",
@@ -116,12 +104,8 @@
     },
     "view": {
       "view": "Вид",
-      "toggleSidebar": "Боковая панель",
-      "toggleTabbar": "Показать/скрыть панель вкладок",
       "commandPalette": "Палитра команд",
       "sourceCodeMode": "Режим исходного кода",
-      "typewriterMode": "Режим печатной машинки",
-      "focusMode": "Режим фокусировки",
       "toggleTableOfContents": "Показать оглавление",
       "reloadImages": "Обновить изображения",
       "showDeveloperTools": "Инструменты разработчика",
@@ -409,7 +393,6 @@
     "title": "Настройки",
     "learnMore": "Подробнее: {name}",
     "search": {
-      "placeholder": "Поиск настроек..."
     },
     "categories": {
       "general": "Общие",
@@ -772,8 +755,6 @@
     }
   },
   "about": {
-    "copyright": "Copyright © Luo Ran 2017-{year}",
-    "copyrightContributors": "Сделано с <3 участниками GitHub"
   },
   "commands": {
     "mt": {
@@ -927,9 +908,7 @@
   "dialog": {
     "moveToTrash": "Переместить \"{name}\" в корзину?",
     "cancel": "Отмена",
-    "changesWillBeLost": "Изменения будут потеряны",
     "close": "Закрыть",
-    "dontSave": "Не сохранять",
     "fileExists": "Файл существует {filename}",
     "importWarning": "Предупреждение импорта",
     "installPandoc": "Pandoc не найден. Установите его или задайте переменную окружения MARKTEXT_PANDOC с путём к бинарнику pandoc и перезапустите MarkText.",
@@ -937,7 +916,6 @@
     "exportWarningMore": "…и ещё {count}",
     "replace": "Заменить",
     "save": "Сохранить",
-    "saveChanges": "Сохранить изменения",
     "unsafeFileTitle": "Потенциально небезопасный файл",
     "unsafeFileMessage": "Эта ссылка открывает файл, который может выполнять код",
     "unsafeFileDetail": "\"{name}\" — исполняемый файл или скрипт. Его открытие может запустить программы на вашем компьютере. Продолжайте только если доверяете этому документу.",
@@ -990,9 +968,6 @@
       "failed": "Не удалось экспортировать {type}"
     },
     "insertTable": {
-      "title": "Вставить таблицу",
-      "rows": "Строки",
-      "columns": "Столбцы"
     },
     "mediaViewer": {
       "title": "Просмотр",
@@ -1018,11 +993,6 @@
     },
     "sourceCode": {},
     "spellcheck": {
-      "disabledError": "Ошибка: проверка орфографии отключена",
-      "errorSwitchingLanguage": "Ошибка переключения языка проверки орфографии {languageCode}",
-      "languageMissing": "Язык проверки орфографии отсутствует {languageCode}",
-      "switchError": "Ошибка переключения проверки орфографии для {languageCode}, {error}",
-      "title": "Проверка орфографии"
     },
     "tabs": {
       "close": "Закрыть {name}",
@@ -1038,7 +1008,6 @@
     "defaultNote": "Применяется к существующим файлам, открываемым с этого момента. Новые документы остаются доступными для редактирования.",
     "unsaved": "Режим чтения включён. Несохранённые изменения сохранены в памяти, автосохранение приостановлено.",
     "failed": "Не удалось переключить режим документа",
-    "closeSave": "Перейти в режим редактирования и сохранить",
     "exportSource": "Выберите для экспорта путь, отличный от пути исходного файла.",
     "unavailable": "Недоступно в режиме чтения",
     "viewImage": "Просмотреть изображение",

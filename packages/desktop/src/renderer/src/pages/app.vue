@@ -27,17 +27,38 @@
         :source-code="sourceCode && !currentFile?.readOnly"
         :text-direction="textDirection"
         :platform="platform"
-      />
+      >
+        <template #document-overlay>
+          <div v-show="zoomFeedbackVisible" class="zoom-feedback" aria-hidden="true">
+            <span>{{ sliderZoom }}%</span>
+            <small v-if="zoomBoundary">{{ zoomBoundaryLabel }}</small>
+          </div>
+        </template>
+      </editor-with-tabs>
       <footer
         v-if="currentFile && init"
         class="document-controls"
       >
+        <button
+          type="button"
+          class="outline-control"
+          :aria-label="t(showToc ? 'sideBar.toc.collapse' : 'sideBar.toc.expand')"
+          :title="t(showToc ? 'sideBar.toc.collapse' : 'sideBar.toc.expand')"
+          :aria-expanded="showToc"
+          aria-controls="document-outline-tree"
+          @click="layoutStore.TOGGLE_LAYOUT_ENTRY('showToc')"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <rect x="2.5" y="4" width="19" height="16" rx="2.8" />
+            <path d="M8.5 4v16" />
+          </svg>
+        </button>
         <div class="zoom-controls">
           <button
             type="button"
             :aria-label="t('menu.window.zoomOut')"
             :disabled="zoom <= 0.5"
-            @click="editorStore.EDIT_ZOOM(stepWindowZoom(zoom, 'out'))"
+            @click="stepZoom('out')"
           >
             −
           </button>
@@ -48,13 +69,14 @@
             max="200"
             step="1"
             :aria-label="t('preferences.general.window.zoom')"
+            @input="showZoomFeedback()"
             @change="editorStore.EDIT_ZOOM(sliderZoom / 100)"
           >
           <button
             type="button"
             :aria-label="t('menu.window.zoomIn')"
             :disabled="zoom >= 2"
-            @click="editorStore.EDIT_ZOOM(stepWindowZoom(zoom, 'in'))"
+            @click="stepZoom('in')"
           >
             +
           </button>
@@ -95,19 +117,21 @@ import { useAutoUpdatesStore } from '@/store/autoUpdates'
 import { useNotificationStore } from '@/store/notification'
 import { startWindowSession } from '@/services/windowSession'
 import { captureReadingZoomAnchor } from '@/services/documentViewState'
-import { stepWindowZoom } from 'common/windowZoom'
+import { documentZoomShortcut, stepWindowZoom } from 'common/windowZoom'
 import { useI18n } from 'vue-i18n'
+import bus from '@/bus'
 
 const mainStore = useMainStore()
 const editorStore = useEditorStore()
 const preferencesStore = usePreferencesStore()
 const layoutStore = useLayoutStore()
+const { showToc } = storeToRefs(layoutStore)
 const projectStore = useProjectStore()
 const listenForMainStore = useListenForMainStore()
 const autoUpdateStore = useAutoUpdatesStore()
 const commandCenterStore = useCommandCenterStore()
 const notificationStore = useNotificationStore()
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const editorContainer = ref<HTMLElement | null>(null)
 
@@ -162,6 +186,34 @@ watch(customCss, (value, oldValue) => {
 })
 
 const sliderZoom = ref(Math.round(zoom.value * 100))
+const zoomFeedbackVisible = ref(false)
+const zoomBoundary = ref<'in' | 'out'>()
+const zoomBoundaryLabel = computed(() => {
+  if (locale.value.startsWith('zh')) return zoomBoundary.value === 'in' ? '已达上限' : '已达下限'
+  return zoomBoundary.value === 'in' ? 'Maximum zoom' : 'Minimum zoom'
+})
+let zoomFeedbackTimer: ReturnType<typeof setTimeout> | undefined
+
+const hideZoomFeedback = (): void => {
+  clearTimeout(zoomFeedbackTimer)
+  zoomFeedbackVisible.value = false
+  zoomBoundary.value = undefined
+}
+
+const showZoomFeedback = (boundary?: 'in' | 'out'): void => {
+  clearTimeout(zoomFeedbackTimer)
+  zoomBoundary.value = boundary
+  zoomFeedbackVisible.value = true
+  zoomFeedbackTimer = setTimeout(hideZoomFeedback, 800)
+}
+
+const stepZoom = (direction: 'in' | 'out'): void => {
+  const current = preview?.target ?? zoom.value
+  const next = stepWindowZoom(current, direction)
+  showZoomFeedback(next === current ? direction : undefined)
+  if (next !== current) editorStore.EDIT_ZOOM(next)
+}
+
 let wheelZoomTimer: ReturnType<typeof setTimeout> | undefined
 let previewFrame: number | undefined
 let preview: { body: HTMLElement; target: number; origin: string; anchor: ReturnType<typeof captureReadingZoomAnchor> } | undefined
@@ -175,8 +227,13 @@ const clearZoomPreview = (): void => {
   preview = undefined
 }
 
+const onZoomStep = (direction: unknown): void => {
+  if (direction === 'in' || direction === 'out') stepZoom(direction)
+}
+
 watch(zoom, (value) => {
   const file = currentFile.value
+  if (!preview) showZoomFeedback()
   const anchor = preview?.anchor ?? (file && !sourceCode.value ? captureReadingZoomAnchor(file.id) : undefined)
   const restore = anchor?.()
   clearZoomPreview()
@@ -196,6 +253,7 @@ const resetWindowZoom = (): void => {
   clearZoomPreview()
   sliderZoom.value = 100
   editorStore.EDIT_ZOOM(1)
+  showZoomFeedback()
 }
 
 const handleWindowZoom = (event: WheelEvent): void => {
@@ -206,6 +264,14 @@ const handleWindowZoom = (event: WheelEvent): void => {
   if (!body || !(event.target instanceof Node) || !body.contains(event.target)) return
 
   event.preventDefault()
+  const current = preview?.target ?? zoom.value
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1
+  const next = Math.max(0.5, Math.min(2, current * Math.exp(-event.deltaY * unit * 0.0015)))
+  if (next === current) {
+    showZoomFeedback(event.deltaY < 0 ? 'in' : 'out')
+    return
+  }
+  showZoomFeedback()
   if (!preview) {
     const point = { x: event.clientX, y: event.clientY }
     const bounds = body.getBoundingClientRect()
@@ -217,8 +283,7 @@ const handleWindowZoom = (event: WheelEvent): void => {
     }
   }
   const gesture = preview
-  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1
-  gesture.target = Math.max(0.5, Math.min(2, gesture.target * Math.exp(-event.deltaY * unit * 0.0015)))
+  gesture.target = next
   if (previewFrame === undefined) {
     previewFrame = requestAnimationFrame(() => {
       previewFrame = undefined
@@ -245,15 +310,20 @@ const stopWheelZoom = (): void => {
 
 watch(() => [currentFile.value?.id, sourceCode.value], () => {
   clearZoomPreview()
+  hideZoomFeedback()
   sliderZoom.value = Math.round(zoom.value * 100)
 })
 
 const setWheelZoomForModifier = (event: KeyboardEvent): void => {
   if (platform.value === 'darwin' ? event.metaKey : event.ctrlKey) {
-    if (event.type === 'keydown' && !event.altKey && ['+', '=', '-', '0'].includes(event.key)) {
+    const shortcut = event.type === 'keydown' && documentZoomShortcut(
+      { key: event.key, code: event.code, alt: event.altKey },
+      platform.value === 'darwin' ? !event.ctrlKey : !event.metaKey
+    )
+    if (shortcut) {
       event.preventDefault()
-      if (event.key === '0') resetWindowZoom()
-      else editorStore.EDIT_ZOOM(stepWindowZoom(zoom.value, event.key === '-' ? 'out' : 'in'))
+      if (shortcut === 'reset') resetWindowZoom()
+      else stepZoom(shortcut)
     }
     // Ordinary wheel gestures must be able to scroll without waiting on the renderer.
     editorContainer.value?.addEventListener('wheel', handleWindowZoom, { passive: false })
@@ -296,6 +366,8 @@ onUnmounted(() => {
   stopWindowSession?.()
   stopEditListener?.()
   stopWheelZoomListeners?.()
+  bus.off('document-zoom-step', onZoomStep)
+  hideZoomFeedback()
   clearZoomPreview()
   window.removeEventListener('dragover', allowDocumentDrop, true)
   window.removeEventListener('drop', openDroppedDocuments, true)
@@ -321,7 +393,7 @@ onMounted(async () => {
   }
 
   mainStore.LISTEN_WIN_STATUS()
-  await commandCenterStore.LISTEN_COMMAND_CENTER_BUS()
+  commandCenterStore.LISTEN_COMMAND_CENTER_BUS()
   layoutStore.LISTEN_FOR_LAYOUT()
   stopEditListener = listenForMainStore.LISTEN_FOR_EDIT()
   preferencesStore.LISTEN_FOR_VIEW()
@@ -349,6 +421,7 @@ onMounted(async () => {
   editorStore.LISTEN_FOR_PRINT_SERVICE_CLEARUP()
   editorStore.LISTEN_FOR_EXPORT_SUCCESS()
   editorStore.LISTEN_FOR_FILE_CHANGE()
+  bus.on('document-zoom-step', onZoomStep)
   editorStore.LISTEN_WINDOW_ZOOM()
   editorStore.LISTEN_FOR_RELOAD_IMAGES()
   editorStore.LISTEN_FOR_CONTEXT_MENU()
@@ -356,6 +429,10 @@ onMounted(async () => {
   notificationStore.listenForNotification()
 
   stopWindowSession = await startWindowSession()
+  // Give the first document a paint opportunity before checking OS associations.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    void window.electron.ipcRenderer.invoke('mt::default-markdown::request', true)
+  }))
 
   window.addEventListener('dragover', allowDocumentDrop, true)
   window.addEventListener('drop', openDroppedDocuments, true)
@@ -422,9 +499,9 @@ onMounted(async () => {
   display: flex;
   flex: 0 0 38px;
   align-items: center;
-  justify-content: flex-end;
-  padding: 0 14px;
-  border-top: 1px solid color-mix(in srgb, var(--editorColor) 15%, var(--editorBgColor));
+  justify-content: space-between;
+  padding: 0 10px;
+  border-top: 1px solid color-mix(in srgb, var(--editorColor) 10%, var(--editorBgColor));
   background: var(--editorBgColor);
   color: color-mix(in srgb, var(--editorColor) 70%, var(--editorBgColor));
   font-size: 13px;
@@ -438,12 +515,45 @@ onMounted(async () => {
   padding: 4px;
   cursor: pointer;
 }
-.document-controls button:hover {
+.document-controls button {
+  min-width: 28px;
+  border-radius: 5px;
+}
+.outline-control {
+  display: grid;
+  width: 30px;
+  height: 28px;
+  place-items: center;
+}
+.document-controls button:not(:disabled, .outline-control):hover {
+  background: color-mix(in srgb, var(--editorColor) 7%, var(--editorBgColor));
   color: var(--editorColor);
 }
 .document-controls button:disabled {
   opacity: 0.45;
   cursor: default;
+}
+.zoom-feedback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 6;
+  transform: translate(-50%, -50%);
+  display: grid;
+  gap: 3px;
+  min-width: 58px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--editorColor) 88%, var(--editorBgColor));
+  color: var(--editorBgColor);
+  font-size: 16px;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+.zoom-feedback small {
+  font-size: 11px;
+  opacity: 0.76;
 }
 .zoom-controls {
   display: flex;
@@ -478,6 +588,10 @@ onMounted(async () => {
   zoom: var(--document-zoom, 1);
 }
 
+.editor-container[data-document-layout='comfortable'] :deep(.mu-container) {
+  max-width: max(var(--editor-area-width, 800px), min(100%, calc(560px / var(--document-zoom, 1))));
+}
+
 .editor-container[data-document-layout='full'] :deep(.mu-container),
 .editor-container[data-document-layout='full'] :deep(.source-code .CodeMirror) {
   max-width: none;
@@ -499,13 +613,13 @@ onMounted(async () => {
 
 .editor-container[data-document-layout='paper'] :deep(.mu-container),
 .editor-container[data-document-layout='paper'] :deep(.source-code .CodeMirror) {
-  width: min(840px, calc(100% - 32px));
+  width: min(max(840px, calc(620px / var(--document-zoom, 1))), calc(100% - 32px));
   max-width: none;
   margin: 20px auto;
   box-sizing: border-box;
   padding: clamp(24px, 6vw, 72px);
   background: var(--editorBgColor);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--editorColor) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--editorColor) 16%, transparent);
 }
 </style>
 

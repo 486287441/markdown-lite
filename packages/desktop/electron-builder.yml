@@ -1,4 +1,4 @@
-appId: com.github.marktext.marktext
+appId: com.markdownlite.desktop
 productName: Markdown Lite
 directories:
   buildResources: build

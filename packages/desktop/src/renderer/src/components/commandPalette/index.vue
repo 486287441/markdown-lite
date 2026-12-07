@@ -189,7 +189,8 @@ const handleShow = (command?: unknown) => {
   const next = ((command as CommandItem | undefined) ??
     (commandCenterStore.rootCommand as unknown as CommandItem)) as CommandItem
   currentCommand.value = next
-  const runPromise = next.run ? next.run() : Promise.resolve()
+  const prepared = command ? Promise.resolve() : commandCenterStore.PREPARE_PALETTE()
+  const runPromise = prepared.then(() => next.run?.())
   runPromise
     .then(() => {
       const cmd = currentCommand.value
