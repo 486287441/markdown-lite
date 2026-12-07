@@ -92,15 +92,15 @@
       "license": "Licença",
       "checkUpdates": "Verificar Atualizações"
     },
-    "marktext": {
-      "title": "MarkText",
+    "markdownLite": {
+      "title": "Markdown Lite",
       "checkUpdates": "Verificar Atualizações...",
       "preferences": "Preferências",
       "services": "Serviços",
-      "hide": "Ocultar MarkText",
+      "hide": "Ocultar Markdown Lite",
       "hideOthers": "Ocultar Outros",
       "showAll": "Mostrar Todos",
-      "quit": "Sair do MarkText"
+      "quit": "Sair do Markdown Lite"
     },
     "view": {
       "view": "Visualizar",
@@ -268,7 +268,7 @@
       "conflict": "O destino já contém um item com este nome. Renomeie-o antes de tentar novamente.",
       "missing": "A origem ou o destino não existe mais. Atualize a pasta e tente novamente.",
       "permission": "Não foi possível mover o item. Verifique as permissões da pasta e se outro aplicativo o está usando.",
-      "openElsewhere": "Antes de movê-lo, feche este arquivo e todos os documentos desta pasta em outras janelas do MarkText.",
+      "openElsewhere": "Antes de movê-lo, feche este arquivo e todos os documentos desta pasta em outras janelas do Markdown Lite.",
       "destinationOpen": "Já há um documento aberto no caminho de destino. Feche-o antes de tentar novamente."
     }
   },
@@ -385,7 +385,7 @@
   },
   "import": {
     "title": "Importar ou Abrir",
-    "description": "Solte aqui para colocar suas coisas no MarkText"
+    "description": "Solte aqui para colocar suas coisas no Markdown Lite"
   },
   "preferences": {
     "title": "Preferências",
@@ -418,7 +418,7 @@
         "requiresRestart": "Requer reinicialização",
         "hideScrollbars": "Ocultar barras de rolagem",
         "smoothScrolling": "Rolagem suave",
-        "smoothScrollingNote": "Animar a rolagem com a roda do mouse. Desative para reduzir o movimento. Reinicie o MarkText para aplicar as alterações.",
+        "smoothScrollingNote": "Animar a rolagem com a roda do mouse. Desative para reduzir o movimento. Reinicie o Markdown Lite para aplicar as alterações.",
         "openFilesInNewWindow": "Abrir arquivos em nova janela",
         "openFoldersInNewWindow": "Abrir pastas em nova janela",
         "zoom": "Zoom",
@@ -610,7 +610,7 @@
         "lastSuccessTime": "Última vez bem-sucedida",
         "invalidScript": "Introduza o caminho de um script existente e executável."
       },
-      "defaultBehavior": "O comportamento padrão após colar ou arrastar a imagem para o MarkText"
+      "defaultBehavior": "O comportamento padrão após colar ou arrastar a imagem para o Markdown Lite"
     },
     "markdown": {
       "title": "Markdown",
@@ -641,10 +641,10 @@
           "simple": "Simples"
         },
         "mermaidLightTheme": {
-          "title": "Tema do Mermaid para temas claros do MarkText"
+          "title": "Tema do Mermaid para temas claros do Markdown Lite"
         },
         "mermaidDarkTheme": {
-          "title": "Tema do Mermaid para temas escuros do MarkText"
+          "title": "Tema do Mermaid para temas escuros do Markdown Lite"
         },
         "plantumlServer": {
           "title": "URL do servidor PlantUML"
@@ -756,7 +756,7 @@
   },
   "commands": {
     "mt": {
-      "hide": "Ocultar MarkText",
+      "hide": "Ocultar Markdown Lite",
       "hideOthers": "Ocultar Outros"
     },
     "file": {
@@ -909,7 +909,7 @@
     "close": "Fechar",
     "fileExists": "O arquivo já existe: {filename}",
     "importWarning": "Aviso de importação",
-    "installPandoc": "Pandoc não foi encontrado. Instale-o, ou defina a variável de ambiente MARKTEXT_PANDOC com o caminho do executável do pandoc e reinicie o MarkText.",
+    "installPandoc": "Pandoc não foi encontrado. Instale-o, ou defina a variável de ambiente MARKDOWN_LITE_PANDOC com o caminho do executável do pandoc e reinicie o Markdown Lite.",
     "exportWarning": "Aviso de exportação",
     "exportWarningMore": "…e mais {count}",
     "replace": "Substituir",
@@ -923,7 +923,7 @@
     "configSchemaViolation": "Violação do esquema de configuração",
     "copyError": "Erro de cópia",
     "initializationFailed": "Falha na inicialização {hint}",
-    "otherInstanceDetected": "Outra instância do MarkText já está em execução",
+    "otherInstanceDetected": "Outra instância do Markdown Lite já está em execução",
     "startupError": "Erro de inicialização",
     "terminatedDueToError": "Terminado devido a erro",
     "unexpectedMainProcess": "Erro inesperado do processo principal",

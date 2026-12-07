@@ -43,7 +43,7 @@
     "default": false
   },
   "smoothScrolling": {
-    "description": "Appearance--Animate wheel scrolling. Restart MarkText to apply changes.",
+    "description": "Appearance--Animate wheel scrolling. Restart Markdown Lite to apply changes.",
     "type": "boolean",
     "default": true
   },
@@ -82,7 +82,7 @@
     "default": "edit"
   },
   "startUpAction": {
-    "description": "General--The action after MarkText startup, open the last opened folder, open the specified folder or blank page",
+    "description": "General--The action after Markdown Lite startup, open the last opened folder, open the specified folder or blank page",
     "enum": ["folder", "openLastFolder", "blank", "restoreAll", "restoreLastWindow"],
     "default": "restoreAll"
   },
@@ -91,7 +91,7 @@
     "type": "string"
   },
   "language": {
-    "description": "General--The language MarkText uses. No default on purpose: the language is auto-detected from the system locale on first start (after app ready), so a schema default would always win over detection.",
+    "description": "General--The language Markdown Lite uses. No default on purpose: the language is auto-detected from the system locale on first start (after app ready), so a schema default would always win over detection.",
     "type": "string"
   },
   "editorFontFamily": {
@@ -271,7 +271,7 @@
     "default": "."
   },
   "preferHeadingStyle": {
-    "description": "Markdown--The preferred heading style in MarkText",
+    "description": "Markdown--The preferred heading style in Markdown Lite",
     "enum": ["atx", "setext"],
     "default": "atx"
   },
@@ -373,7 +373,7 @@
     "default": "hand"
   },
   "mermaidLightTheme": {
-    "description": "Markdown--Mermaid theme for light MarkText themes",
+    "description": "Markdown--Mermaid theme for light Markdown Lite themes",
     "enum": [
       "default",
       "forest",
@@ -390,7 +390,7 @@
     "default": "default"
   },
   "mermaidDarkTheme": {
-    "description": "Markdown--Mermaid theme for dark MarkText themes",
+    "description": "Markdown--Mermaid theme for dark Markdown Lite themes",
     "enum": [
       "default",
       "forest",
@@ -413,7 +413,7 @@
     "default": "https://www.plantuml.com/plantuml"
   },
   "theme": {
-    "description": "Theme--Select the theme used in MarkText",
+    "description": "Theme--Select the theme used in Markdown Lite",
     "type": "string",
     "default": "light"
   },

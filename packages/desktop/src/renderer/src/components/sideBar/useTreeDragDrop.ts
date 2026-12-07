@@ -4,7 +4,7 @@ import notice from '@/services/notification'
 import { t } from '@/i18n'
 
 const ROW_SELECTOR = '[data-tree-path]'
-const DRAG_TYPE = 'application/x-marktext-tree-item'
+const DRAG_TYPE = 'application/x-markdown-lite-tree-item'
 const EXPAND_DELAY_MS = 700
 const SCROLL_EDGE_PX = 32
 

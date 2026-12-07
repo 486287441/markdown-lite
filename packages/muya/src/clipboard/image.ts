@@ -46,19 +46,19 @@ export function imageClipboardData(clipboard: Clipboard): IClipboardImageCopy | 
     const html = `<img ${Object.entries(attrs)
         .filter(([key, value]) => /^(?:src|alt|title|width|height|data-align)$/.test(key) && value != null)
         .map(([key, value]) => `${key}="${escapeHTML(String(value))}"`)
-        .join(' ')} data-marktext-image="${escapeHTML(JSON.stringify(data))}" data-marktext-copy="${marker}">`;
+        .join(' ')} data-markdown-lite-image="${escapeHTML(JSON.stringify(data))}" data-markdown-lite-copy="${marker}">`;
     return { src, text: token.raw, html, marker };
 }
 
 export function readClipboardImage(html: string, text: string): IClipboardImage | null {
-    if (!html.includes('data-marktext-image') || html.length > 2_000_000)
+    if (!html.includes('data-markdown-lite-image') || html.length > 2_000_000)
         return null;
     try {
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const image = doc.body.firstElementChild;
         if (doc.body.children.length !== 1 || image?.tagName !== 'IMG' || doc.body.textContent?.trim())
             return null;
-        const data: unknown = JSON.parse(image.getAttribute('data-marktext-image') ?? '');
+        const data: unknown = JSON.parse(image.getAttribute('data-markdown-lite-image') ?? '');
         if (!data || typeof data !== 'object')
             return null;
         const candidate = data as Partial<IClipboardImage>;

@@ -128,8 +128,8 @@ class RipgrepDirectorySearcher {
   rgPath: string
 
   constructor() {
-    const marktext = window.marktext
-    this.rgPath = marktext?.paths?.ripgrepBinaryPath || window.rgPath || ''
+    const markdownLite = window.markdownLite
+    this.rgPath = markdownLite?.paths?.ripgrepBinaryPath || window.rgPath || ''
   }
 
   search(directories: string[], pattern: string, options: RipgrepSearchOptions): CancellableSearch {

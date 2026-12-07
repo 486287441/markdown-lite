@@ -1,7 +1,7 @@
 import path from 'path'
 import { shell, type BrowserWindow, type MenuItemConstructorOptions } from 'electron'
 import { isFile } from 'common/filesystem'
-import { checkUpdates } from '../actions/marktext'
+import { checkUpdates } from '../actions/markdown-lite'
 import { t } from '../../i18n'
 
 const isUpdatable = (): boolean => {
@@ -28,33 +28,33 @@ export default function(): MenuItemConstructorOptions {
       label: t('menu.help.markdownReference'),
       click() {
         shell.openExternal(
-          'https://marktext.me/docs/markdown-syntax'
+          'https://commonmark.org/help/'
         )
       }
     },
     {
       label: t('menu.help.changelog'),
       click() {
-        shell.openExternal('https://github.com/marktext/marktext/releases')
+        shell.openExternal('https://github.com/486287441/markdown-lite/releases')
       }
     },
     { type: 'separator' },
     {
       label: t('menu.help.askQuestion'),
       click() {
-        shell.openExternal('https://github.com/marktext/marktext/discussions')
+        shell.openExternal('https://github.com/486287441/markdown-lite/discussions')
       }
     },
     {
       label: t('menu.help.reportBug'),
       click() {
-        shell.openExternal('https://github.com/marktext/marktext/issues')
+        shell.openExternal('https://github.com/486287441/markdown-lite/issues')
       }
     },
     {
       label: t('menu.help.viewSource'),
       click() {
-        shell.openExternal('https://github.com/marktext/marktext')
+        shell.openExternal('https://github.com/486287441/markdown-lite')
       }
     },
     {
@@ -63,7 +63,7 @@ export default function(): MenuItemConstructorOptions {
     {
       label: t('menu.help.license'),
       click() {
-        shell.openExternal('https://github.com/marktext/marktext/blob/develop/LICENSE')
+        shell.openExternal('https://github.com/486287441/markdown-lite/blob/main/LICENSE')
       }
     }
   ]

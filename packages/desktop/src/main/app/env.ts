@@ -74,7 +74,7 @@ const setupEnvironment = (args: Record<string, unknown>): AppEnvironment => {
   // Development mode is decided when the app is built (#5407); a NODE_ENV in
   // the user's environment used to turn every release into a debug run.
   const isDevMode = import.meta.env.DEV
-  const debug = !!args['--debug'] || !!process.env.MARKTEXT_DEBUG || import.meta.env.DEV
+  const debug = !!args['--debug'] || !!process.env.MARKDOWN_LITE_DEBUG || import.meta.env.DEV
   const verbose = (args['--verbose'] as number | undefined) || 0
   const safeMode = !!args['--safe']
   const userDataPath = args['--user-data-dir'] as string | undefined // or undefined (= default user data path)
@@ -92,13 +92,13 @@ const setupEnvironment = (args: Record<string, unknown>): AppEnvironment => {
   ensureAppDirectoriesSync(appEnvironment.paths)
 
   const mutableGlobal = global as unknown as {
-    MARKTEXT_DEBUG: boolean
-    MARKTEXT_DEBUG_VERBOSE: number
-    MARKTEXT_SAFE_MODE: boolean
+    MARKDOWN_LITE_DEBUG: boolean
+    MARKDOWN_LITE_DEBUG_VERBOSE: number
+    MARKDOWN_LITE_SAFE_MODE: boolean
   }
-  mutableGlobal.MARKTEXT_DEBUG = debug
-  mutableGlobal.MARKTEXT_DEBUG_VERBOSE = verbose
-  mutableGlobal.MARKTEXT_SAFE_MODE = safeMode
+  mutableGlobal.MARKDOWN_LITE_DEBUG = debug
+  mutableGlobal.MARKDOWN_LITE_DEBUG_VERBOSE = verbose
+  mutableGlobal.MARKDOWN_LITE_SAFE_MODE = safeMode
 
   return appEnvironment
 }

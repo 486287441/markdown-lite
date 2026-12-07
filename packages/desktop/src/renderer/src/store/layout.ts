@@ -91,7 +91,7 @@ export const useLayoutStore = defineStore('layout', () => {
     bus.on('view:toggle-layout-entry', (entryName: unknown) => {
       const name = entryName as 'showSideBar' | 'showTabBar' | 'showToc'
       TOGGLE_LAYOUT_ENTRY(name)
-      const { windowId } = window.marktext?.env ?? {}
+      const { windowId } = window.markdownLite?.env ?? {}
       window.electron.ipcRenderer.send('mt::view-layout-changed', Number(windowId), {
         [name]:
           name === 'showSideBar'
@@ -104,7 +104,7 @@ export const useLayoutStore = defineStore('layout', () => {
   }
 
   function DISPATCH_LAYOUT_MENU_ITEMS(): void {
-    const { windowId } = window.marktext?.env ?? {}
+    const { windowId } = window.markdownLite?.env ?? {}
     window.electron.ipcRenderer.send('mt::view-layout-changed', Number(windowId), {
       showToc: showToc.value,
       showTabBar: showTabBar.value,

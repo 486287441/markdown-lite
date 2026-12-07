@@ -5,7 +5,7 @@ import { decodeMarkdownString, isPunctuationEscape } from '../../utils/markdownE
 // forms of destination disagree about the space — a bare destination ends at
 // the first one, and only a pointy-bracket destination may contain one — so a
 // parser that ignores the grammar gets `[link](/my uri)` and
-// `[link](</my uri>)` exactly backwards (marktext#2377).
+// `[link](</my uri>)` exactly backwards (markdownLite#2377).
 
 const TITLE_CLOSERS: Record<string, string> = {
     '"': '"',

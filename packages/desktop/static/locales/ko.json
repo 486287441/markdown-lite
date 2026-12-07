@@ -92,15 +92,15 @@
       "license": "라이선스",
       "checkUpdates": "업데이트 확인"
     },
-    "marktext": {
-      "title": "MarkText",
+    "markdownLite": {
+      "title": "Markdown Lite",
       "checkUpdates": "업데이트 확인...",
       "preferences": "환경설정",
       "services": "서비스",
-      "hide": "MarkText 숨기기",
+      "hide": "Markdown Lite 숨기기",
       "hideOthers": "다른 앱 숨기기",
       "showAll": "모두 보기",
-      "quit": "MarkText 종료"
+      "quit": "Markdown Lite 종료"
     },
     "view": {
       "view": "보기",
@@ -268,7 +268,7 @@
       "conflict": "대상 위치에 같은 이름의 항목이 이미 있습니다. 이름을 바꾼 후 다시 시도하세요.",
       "missing": "원본 또는 대상이 더 이상 존재하지 않습니다. 폴더를 새로 고친 후 다시 시도하세요.",
       "permission": "항목을 이동하지 못했습니다. 폴더 권한과 다른 애플리케이션이 사용 중인지 확인하세요.",
-      "openElsewhere": "이동하기 전에 다른 MarkText 창에서 이 파일과 이 폴더 안의 문서를 모두 닫으세요.",
+      "openElsewhere": "이동하기 전에 다른 Markdown Lite 창에서 이 파일과 이 폴더 안의 문서를 모두 닫으세요.",
       "destinationOpen": "대상 경로에 이미 열려 있는 문서가 있습니다. 문서를 닫은 후 다시 시도하세요."
     }
   },
@@ -385,7 +385,7 @@
   },
   "import": {
     "title": "가져오기 또는 열기",
-    "description": "여기에 드롭하여 MarkText로 가져오세요"
+    "description": "여기에 드롭하여 Markdown Lite로 가져오세요"
   },
   "preferences": {
     "title": "환경설정",
@@ -418,7 +418,7 @@
         "requiresRestart": "재시작 필요",
         "hideScrollbars": "스크롤바 숨기기",
         "smoothScrolling": "부드러운 스크롤",
-        "smoothScrollingNote": "마우스 휠 스크롤에 애니메이션을 적용합니다. 움직임을 줄이려면 끄세요. 변경 사항을 적용하려면 MarkText를 다시 시작하세요.",
+        "smoothScrollingNote": "마우스 휠 스크롤에 애니메이션을 적용합니다. 움직임을 줄이려면 끄세요. 변경 사항을 적용하려면 Markdown Lite를 다시 시작하세요.",
         "openFilesInNewWindow": "새 창에서 파일 열기",
         "openFoldersInNewWindow": "새 창에서 폴더 열기",
         "zoom": "확대/축소",
@@ -610,7 +610,7 @@
         "lastSuccessTime": "마지막 성공 시간",
         "invalidScript": "실행 가능한 기존 스크립트의 경로를 입력하세요."
       },
-      "defaultBehavior": "이미지를 MarkText에 붙여넣거나 드래그한 후의 기본 동작"
+      "defaultBehavior": "이미지를 Markdown Lite에 붙여넣거나 드래그한 후의 기본 동작"
     },
     "markdown": {
       "title": "마크다운",
@@ -641,10 +641,10 @@
           "simple": "간단"
         },
         "mermaidLightTheme": {
-          "title": "MarkText 라이트 테마용 Mermaid 테마"
+          "title": "Markdown Lite 라이트 테마용 Mermaid 테마"
         },
         "mermaidDarkTheme": {
-          "title": "MarkText 다크 테마용 Mermaid 테마"
+          "title": "Markdown Lite 다크 테마용 Mermaid 테마"
         },
         "plantumlServer": {
           "title": "PlantUML 서버 URL"
@@ -756,7 +756,7 @@
   },
   "commands": {
     "mt": {
-      "hide": "MarkText 숨기기",
+      "hide": "Markdown Lite 숨기기",
       "hideOthers": "다른 앱 숨기기"
     },
     "file": {
@@ -909,7 +909,7 @@
     "close": "닫기",
     "fileExists": "파일이 이미 존재합니다: {filename}",
     "importWarning": "가져오기 경고",
-    "installPandoc": "Pandoc를 찾을 수 없습니다. 설치하거나 환경 변수 MARKTEXT_PANDOC에 pandoc 실행 파일 경로를 설정한 뒤 MarkText를 다시 시작하세요.",
+    "installPandoc": "Pandoc를 찾을 수 없습니다. 설치하거나 환경 변수 MARKDOWN_LITE_PANDOC에 pandoc 실행 파일 경로를 설정한 뒤 Markdown Lite를 다시 시작하세요.",
     "exportWarning": "내보내기 경고",
     "exportWarningMore": "…외 {count}건",
     "replace": "바꾸기",
@@ -923,7 +923,7 @@
     "configSchemaViolation": "구성 스키마 위반",
     "copyError": "복사 오류",
     "initializationFailed": "초기화 실패 {hint}",
-    "otherInstanceDetected": "MarkText의 다른 인스턴스가 이미 실행 중입니다",
+    "otherInstanceDetected": "Markdown Lite의 다른 인스턴스가 이미 실행 중입니다",
     "startupError": "시작 오류",
     "terminatedDueToError": "오류로 인해 종료됨",
     "unexpectedMainProcess": "예상치 못한 메인 프로세스 오류",

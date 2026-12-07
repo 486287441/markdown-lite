@@ -5,7 +5,7 @@ const pinia = createPinia()
 
 export const useMainStore = defineStore('main', () => {
   const platform = ref<NodeJS.Platform>(window.electron.process.platform)
-  const appVersion = ref<string>(window.electron.process.env.MARKTEXT_VERSION_STRING ?? '')
+  const appVersion = ref<string>(window.electron.process.env.MARKDOWN_LITE_VERSION_STRING ?? '')
   const windowActive = ref(true)
   const init = ref(false)
 

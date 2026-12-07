@@ -21,7 +21,7 @@ interface DataCenterPaths {
 }
 
 class DataCenter extends TypedEmitter<DataCenterEvents> {
-  private readonly _serviceName = 'marktext'
+  private readonly _serviceName = 'markdown-lite'
   private readonly _encryptKeys: string[] = []
   private readonly _defaults: Record<string, unknown>
   // Unavailable storage uses detached defaults without allowing writes to replace the original.

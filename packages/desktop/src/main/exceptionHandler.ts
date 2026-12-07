@@ -14,8 +14,8 @@ import { t } from './i18n'
 type ErrorType = 'main' | 'renderer'
 type Logger = (s: string) => void
 
-const EXIT_ON_ERROR = !!process.env.MARKTEXT_EXIT_ON_ERROR
-const SHOW_ERROR_DIALOG = !process.env.MARKTEXT_ERROR_INTERACTION
+const EXIT_ON_ERROR = !!process.env.MARKDOWN_LITE_EXIT_ON_ERROR
+const SHOW_ERROR_DIALOG = !process.env.MARKDOWN_LITE_ERROR_INTERACTION
 const ERROR_MSG_MAIN = (): string => t('error.unexpectedMainProcess')
 const ERROR_MSG_RENDERER = (): string => t('error.unexpectedRendererProcess')
 
@@ -28,7 +28,7 @@ const getOSInformation = (): string => {
 const exceptionToString = (error: Error, type: ErrorType): string => {
   const { message, stack } = error
   return (
-    `Version: ${MARKTEXT_VERSION_STRING || app.getVersion()}\n` +
+    `Version: ${MARKDOWN_LITE_VERSION_STRING || app.getVersion()}\n` +
     `OS: ${getOSInformation()}\n` +
     `Type: ${type}\n` +
     `Date: ${new Date().toUTCString()}\n` +
@@ -51,7 +51,7 @@ const handleError = async(title: string, error: Error, type: ErrorType): Promise
     return
   } else if (
     !SHOW_ERROR_DIALOG ||
-    ((global as unknown as { MARKTEXT_IS_STABLE?: boolean }).MARKTEXT_IS_STABLE &&
+    ((global as unknown as { MARKDOWN_LITE_IS_STABLE?: boolean }).MARKDOWN_LITE_IS_STABLE &&
       type === 'renderer')
   ) {
     return
@@ -101,7 +101,7 @@ const setupExceptionHandler = (): void => {
   })
 
   crashReporter.start({
-    companyName: 'MarkText',
+    companyName: 'Markdown Lite',
     productName: 'Markdown Lite',
     submitURL: 'http://0.0.0.0/',
     uploadToServer: false,

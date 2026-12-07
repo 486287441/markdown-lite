@@ -1,12 +1,12 @@
 {
-  "name": "marktext",
+  "name": "markdown-lite",
   "version": "0.24.0",
   "description": "Markdown Lite",
   "main": "./out/main/index.js",
-  "homepage": "https://github.com/marktext/marktext",
+  "homepage": "https://github.com/486287441/markdown-lite",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/marktext/marktext.git"
+    "url": "git+https://github.com/486287441/markdown-lite.git"
   },
   "scripts": {
     "minify-locales": "tsx ../../scripts/minify-locales.ts",
@@ -23,7 +23,7 @@
     "build:mac:arm64": "tsx ../../scripts/minify-locales.ts && electron-rebuild && electron-vite build && electron-builder --mac --arm64 --publish never",
     "build:linux": "tsx ../../scripts/minify-locales.ts && electron-rebuild && electron-vite build && electron-builder --linux --publish never",
     "build:linux:x64": "tsx ../../scripts/minify-locales.ts && electron-rebuild && electron-vite build && electron-builder --linux --x64 --publish never",
-    "build:linux:arm64": "tsx ../../scripts/minify-locales.ts && electron-rebuild && electron-vite build && electron-builder --linux AppImage deb rpm tar.gz --arm64 -c.linux.artifactName='marktext-linux-arm64-${version}.${ext}' --publish never",
+    "build:linux:arm64": "tsx ../../scripts/minify-locales.ts && electron-rebuild && electron-vite build && electron-builder --linux AppImage deb rpm tar.gz --arm64 -c.linux.artifactName='markdown-lite-linux-arm64-${version}.${ext}' --publish never",
     "perf:inspect": "electron-vite preview -- --inspect=5858",
     "perf:inspect-brk": "electron-vite preview -- --inspect-brk=5858",
     "test": "vitest run",

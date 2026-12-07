@@ -1,17 +1,17 @@
 [Desktop Entry]
-Name=MarkText
+Name=Markdown Lite
 Comment=Next generation markdown editor
-Exec=marktext %F
+Exec=markdown-lite %F
 Terminal=false
 Type=Application
-Icon=marktext
+Icon=markdown-lite
 Categories=Office;TextEditor;Utility;
 MimeType=text/markdown;
-Keywords=marktext;
-StartupWMClass=marktext
+Keywords=markdown-lite;
+StartupWMClass=markdown-lite
 Actions=NewWindow;
 
 [Desktop Action NewWindow]
 Name=New Window
-Exec=marktext --new-window %F
-Icon=marktext
+Exec=markdown-lite --new-window %F
+Icon=markdown-lite

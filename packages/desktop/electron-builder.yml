@@ -46,7 +46,7 @@ extraResources:
       - '**/*'
       - '!locales/**/!(*.min).json'
 npmRebuild: false
-electronLanguages: # Keep Chromium/AppKit locales for the UI languages MarkText supports
+electronLanguages: # Keep Chromium/AppKit locales for the UI languages Markdown Lite supports
   # Values must cover both spellings: "xx-YY" .pak files on Windows/Linux and
   # "xx_YY" .lproj bundles on macOS. Keeping them lets OS-provided strings
   # (e.g. the macOS Window management items) localize on non-English systems;
@@ -74,8 +74,8 @@ electronLanguages: # Keep Chromium/AppKit locales for the UI languages MarkText 
 
 electronFuses:
   # Node's CLI parser inside Electron rejects `--debug` (DEP0062, exit 9) before
-  # MarkText can read it (#5409). With this fuse off the packaged app ignores
-  # Node's inspector flags, so `--debug` reaches MarkText.
+  # Markdown Lite can read it (#5409). With this fuse off the packaged app ignores
+  # Node's inspector flags, so `--debug` reaches Markdown Lite.
   enableNodeCliInspectArguments: false
   # Flipping a fuse rewrites the Electron Framework binary, invalidating the
   # ad-hoc signature its linker wrote. Unsigned macOS arm64 builds are then
@@ -122,14 +122,14 @@ fileAssociations:
     role: Editor
     icon: icons/md.ico
 win:
-  executableName: marktext
-  artifactName: 'marktext-win-${arch}-${version}.${ext}'
+  executableName: markdown-lite
+  artifactName: 'markdown-lite-win-${arch}-${version}.${ext}'
   target:
     - target: 'nsis'
     - target: 'zip'
   icon: static/icon.ico
 nsis:
-  artifactName: 'marktext-win-${arch}-${version}-setup.${ext}'
+  artifactName: 'markdown-lite-win-${arch}-${version}-setup.${ext}'
   shortcutName: ${productName}
   uninstallDisplayName: ${productName}
   createDesktopShortcut: true
@@ -139,7 +139,7 @@ nsis:
   perMachine: false
   include: windows/installer.nsh
 mac:
-  artifactName: 'marktext-mac-${arch}-${version}.${ext}'
+  artifactName: 'markdown-lite-mac-${arch}-${version}.${ext}'
   entitlementsInherit: build/mac/entitlements.mac.plist
   extendInfo:
     - NSCameraUsageDescription: Application requests access to the device's camera.
@@ -151,7 +151,7 @@ mac:
     - dmg
     - zip
 dmg:
-  artifactName: 'marktext-mac-${arch}-${version}.${ext}'
+  artifactName: 'markdown-lite-mac-${arch}-${version}.${ext}'
   contents:
     - x: 410
       y: 240
@@ -161,18 +161,18 @@ dmg:
       y: 240
       type: 'file'
 linux:
-  artifactName: 'marktext-linux-${version}.${ext}'
-  executableName: 'marktext'
+  artifactName: 'markdown-lite-linux-${version}.${ext}'
+  executableName: 'markdown-lite'
   description: 'A simple and elegant open-source markdown editor that focused on speed and usability.'
-  maintainer: 'MarkText'
+  maintainer: 'Markdown Lite'
   category: 'Office;TextEditor;Utility'
   mimeTypes:
     - 'text/markdown'
   icon: 'static/icon.png'
   desktop:
     entry:
-      StartupWMClass: 'marktext'
-      Keywords: 'marktext;'
+      StartupWMClass: 'markdown-lite'
+      Keywords: 'markdown-lite;'
   target:
     - AppImage
     - snap

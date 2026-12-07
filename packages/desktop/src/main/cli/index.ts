@@ -12,11 +12,11 @@ const cli = (): ParsedArgs => {
   const argv = userArguments(process.argv, !!process.defaultApp, app.getAppPath())
   const args = parseArgs(argv, true)
   if (import.meta.env.DEV) {
-    args['--user-data-dir'] ??= path.join(getPath('appData'), 'marktext-dev')
+    args['--user-data-dir'] ??= path.join(getPath('appData'), 'markdown-lite-dev')
     args._ = args._.filter((value) => !value.startsWith('--remote-debugging-port='))
   }
   if (args['--help']) {
-    write(`Usage: marktext [commands] [path ...]
+    write(`Usage: markdown-lite [commands] [path ...]
 
   Available commands:
 
@@ -35,7 +35,7 @@ const cli = (): ParsedArgs => {
   }
 
   if (args['--version']) {
-    writeLine(`MarkText: ${MARKTEXT_VERSION_STRING}`)
+    writeLine(`Markdown Lite: ${MARKDOWN_LITE_VERSION_STRING}`)
     writeLine(`Node.js: ${process.versions.node}`)
     writeLine(`Electron: ${process.versions.electron}`)
     writeLine(`Chromium: ${process.versions.chrome}`)
@@ -46,7 +46,7 @@ const cli = (): ParsedArgs => {
   // Check for portable mode and ensure the user data path is absolute. We assume
   // that the path is writable if not this lead to an application crash.
   if (!args['--user-data-dir']) {
-    const portablePath = path.join(app.getAppPath(), '..', '..', 'marktext-user-data')
+    const portablePath = path.join(app.getAppPath(), '..', '..', 'markdown-lite-user-data')
     if (isDirectory(portablePath)) {
       args['--user-data-dir'] = portablePath
     }

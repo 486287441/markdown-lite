@@ -3,7 +3,7 @@ import edit from './edit'
 import prefEdit from './prefEdit'
 import file from './file'
 import help from './help'
-import marktext from './marktext'
+import markdownLite from './markdown-lite'
 import view from './view'
 import window from './window'
 import type Keybindings from '../../keyboard/shortcutHandler'
@@ -13,7 +13,7 @@ export { default as dockMenu } from './dock'
 
 export const configSettingMenu = (keybindings: Keybindings): MenuItemConstructorOptions[] => {
   return [
-    ...(process.platform === 'darwin' ? [marktext(keybindings)] : []),
+    ...(process.platform === 'darwin' ? [markdownLite(keybindings)] : []),
     prefEdit(keybindings),
     help()
   ]
@@ -25,7 +25,7 @@ export default function(
   recentlyUsedFiles: string[] = []
 ): MenuItemConstructorOptions[] {
   return [
-    ...(process.platform === 'darwin' ? [marktext(keybindings)] : []),
+    ...(process.platform === 'darwin' ? [markdownLite(keybindings)] : []),
     file(keybindings, preferences, recentlyUsedFiles),
     edit(keybindings),
     window(keybindings),

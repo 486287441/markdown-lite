@@ -92,15 +92,15 @@
       "license": "Licence",
       "checkUpdates": "Vérifier les mises à jour"
     },
-    "marktext": {
-      "title": "MarkText",
+    "markdownLite": {
+      "title": "Markdown Lite",
       "checkUpdates": "Vérifier les mises à jour...",
       "preferences": "Préférences",
       "services": "Services",
-      "hide": "Masquer MarkText",
+      "hide": "Masquer Markdown Lite",
       "hideOthers": "Masquer les autres",
       "showAll": "Tout afficher",
-      "quit": "Quitter MarkText"
+      "quit": "Quitter Markdown Lite"
     },
     "view": {
       "view": "Affichage",
@@ -268,7 +268,7 @@
       "conflict": "La destination contient déjà un élément portant ce nom. Renommez-le avant de réessayer.",
       "missing": "La source ou la destination n’existe plus. Actualisez le dossier et réessayez.",
       "permission": "Impossible de déplacer l’élément. Vérifiez les autorisations du dossier et si une autre application l’utilise.",
-      "openElsewhere": "Avant de le déplacer, fermez ce fichier et tous les documents de ce dossier ouverts dans d’autres fenêtres MarkText.",
+      "openElsewhere": "Avant de le déplacer, fermez ce fichier et tous les documents de ce dossier ouverts dans d’autres fenêtres Markdown Lite.",
       "destinationOpen": "Un document est déjà ouvert à l’emplacement de destination. Fermez-le avant de réessayer."
     }
   },
@@ -385,7 +385,7 @@
   },
   "import": {
     "title": "Importer ou ouvrir",
-    "description": "Glissez-déposez ici pour importer votre contenu dans MarkText"
+    "description": "Glissez-déposez ici pour importer votre contenu dans Markdown Lite"
   },
   "preferences": {
     "title": "Préférences",
@@ -418,7 +418,7 @@
         "requiresRestart": "Nécessite un redémarrage",
         "hideScrollbars": "Masquer les barres de défilement",
         "smoothScrolling": "Défilement fluide",
-        "smoothScrollingNote": "Animer le défilement à la molette. Désactivez pour réduire les mouvements. Redémarrez MarkText pour appliquer les modifications.",
+        "smoothScrollingNote": "Animer le défilement à la molette. Désactivez pour réduire les mouvements. Redémarrez Markdown Lite pour appliquer les modifications.",
         "openFilesInNewWindow": "Ouvrir les fichiers dans une nouvelle fenêtre",
         "openFoldersInNewWindow": "Ouvrir les dossiers dans une nouvelle fenêtre",
         "zoom": "Zoom",
@@ -610,7 +610,7 @@
         "lastSuccessTime": "Dernière heure de succès",
         "invalidScript": "Saisissez le chemin d’un script existant et exécutable."
       },
-      "defaultBehavior": "Comportement par défaut après avoir collé ou glissé une image dans MarkText"
+      "defaultBehavior": "Comportement par défaut après avoir collé ou glissé une image dans Markdown Lite"
     },
     "markdown": {
       "title": "Markdown",
@@ -641,10 +641,10 @@
           "simple": "Simple"
         },
         "mermaidLightTheme": {
-          "title": "Thème Mermaid pour les thèmes clairs de MarkText"
+          "title": "Thème Mermaid pour les thèmes clairs de Markdown Lite"
         },
         "mermaidDarkTheme": {
-          "title": "Thème Mermaid pour les thèmes sombres de MarkText"
+          "title": "Thème Mermaid pour les thèmes sombres de Markdown Lite"
         },
         "plantumlServer": {
           "title": "URL du serveur PlantUML"
@@ -756,7 +756,7 @@
   },
   "commands": {
     "mt": {
-      "hide": "Masquer MarkText",
+      "hide": "Masquer Markdown Lite",
       "hideOthers": "Masquer les autres"
     },
     "file": {
@@ -909,7 +909,7 @@
     "close": "Fermer",
     "fileExists": "Le fichier existe déjà : {filename}",
     "importWarning": "Avertissement d'importation",
-    "installPandoc": "Pandoc est introuvable. Installez-le, ou définissez la variable d'environnement MARKTEXT_PANDOC sur le chemin du binaire pandoc, puis redémarrez MarkText.",
+    "installPandoc": "Pandoc est introuvable. Installez-le, ou définissez la variable d'environnement MARKDOWN_LITE_PANDOC sur le chemin du binaire pandoc, puis redémarrez Markdown Lite.",
     "exportWarning": "Avertissement d'exportation",
     "exportWarningMore": "…et {count} de plus",
     "replace": "Remplacer",
@@ -923,7 +923,7 @@
     "configSchemaViolation": "Violation du schéma de configuration",
     "copyError": "Erreur de copie",
     "initializationFailed": "Échec de l'initialisation {hint}",
-    "otherInstanceDetected": "Une autre instance de MarkText détectée en cours d'exécution",
+    "otherInstanceDetected": "Une autre instance de Markdown Lite détectée en cours d'exécution",
     "startupError": "Erreur de démarrage",
     "terminatedDueToError": "Terminé en raison d'une erreur",
     "unexpectedMainProcess": "Erreur inattendue du processus principal",

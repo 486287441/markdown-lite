@@ -18,13 +18,13 @@ const toggleLayout = (win: Win, type: string): void => {
 }
 
 export const debugToggleDevTools = (win: Win): void => {
-  if (win && global.MARKTEXT_DEBUG) {
+  if (win && global.MARKDOWN_LITE_DEBUG) {
     win.webContents.toggleDevTools()
   }
 }
 
 export const debugReloadWindow = (win: Win): void => {
-  if (win && global.MARKTEXT_DEBUG) {
+  if (win && global.MARKDOWN_LITE_DEBUG) {
     ipcMain.emit('window-reload-by-id', win.id)
   }
 }

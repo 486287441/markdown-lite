@@ -69,7 +69,7 @@ class QuickOpenRecentCommand {
   }
 
   executeSubcommand = async(id: string): Promise<void> => {
-    const { windowId } = window.marktext!.env!
+    const { windowId } = window.markdownLite!.env!
     const item = this.subcommands.find((entry) => entry.id === id)
 
     if (item?.isDirectory) {

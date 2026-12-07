@@ -5,7 +5,7 @@
       {{ t('preferences.keybindings.description') }}
       <help-link
         class="shortcut-docs"
-        href="https://marktext.me/docs/key-bindings"
+        href="https://github.com/486287441/markdown-lite/discussions"
         :label="t('preferences.keybindings.online')"
       />
     </setting-note>
@@ -134,7 +134,7 @@ watch(conflict, (value) => {
   })
 })
 const selectedShortcutId = ref<string | null>(null)
-const showDebugTools = Boolean(window.marktext?.env?.debug)
+const showDebugTools = Boolean(window.markdownLite?.env?.debug)
 onMounted(() => { void keybindings.ensureLoaded() })
 
 const restoreDefaults = (): void => {

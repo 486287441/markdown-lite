@@ -3,7 +3,7 @@ import { inject, onBeforeUnmount, onMounted, watch, type InjectionKey, type Ref 
 export type TreeRowRegistry = Map<string, HTMLElement>
 
 export const TREE_ROW_REGISTRY_KEY: InjectionKey<TreeRowRegistry> = Symbol(
-  'marktext:side-bar-tree-rows'
+  'markdown-lite:side-bar-tree-rows'
 )
 
 export const toRowKey = (pathname: string): string => window.path.normalize(pathname)

@@ -46,7 +46,7 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
     submenu
   }
 
-  if (global.MARKTEXT_DEBUG) {
+  if (global.MARKDOWN_LITE_DEBUG) {
     submenu.push({
       type: 'separator'
     })

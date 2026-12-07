@@ -149,9 +149,9 @@ class Keybindings {
     electronLocalshortcut.setKeyboardLayout(layout, keymap)
 
     keyboardLayoutMonitor.addListener(({ layout, keymap }: KeyboardInfo) => {
-      const globalDebug = (globalThis as typeof globalThis & { MARKTEXT_DEBUG?: boolean })
-        .MARKTEXT_DEBUG
-      if (globalDebug && process.env.MARKTEXT_DEBUG_KEYBOARD) {
+      const globalDebug = (globalThis as typeof globalThis & { MARKDOWN_LITE_DEBUG?: boolean })
+        .MARKDOWN_LITE_DEBUG
+      if (globalDebug && process.env.MARKDOWN_LITE_DEBUG_KEYBOARD) {
         console.log('[DEBUG] Keyboard layout changed:\n', layout)
       }
       electronLocalshortcut.setKeyboardLayout(layout, keymap)
@@ -170,8 +170,8 @@ class Keybindings {
   }
 
   _loadLocalKeybindings(): void {
-    const safeMode = (globalThis as typeof globalThis & { MARKTEXT_SAFE_MODE?: boolean })
-      .MARKTEXT_SAFE_MODE
+    const safeMode = (globalThis as typeof globalThis & { MARKDOWN_LITE_SAFE_MODE?: boolean })
+      .MARKDOWN_LITE_SAFE_MODE
     if (safeMode || !isFile2(this.configPath)) {
       return
     }

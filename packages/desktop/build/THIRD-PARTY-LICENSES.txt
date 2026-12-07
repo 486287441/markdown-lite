@@ -1,7 +1,7 @@
 # Third Party Notices
 -------------------------------------------------
 
-This file contains all third-party packages that are bundled and shipped with MarkText.
+This file contains all third-party packages that are bundled and shipped with Markdown Lite.
 
 -------------------------------------------------
 # Summary
@@ -45,7 +45,7 @@ This file contains all third-party packages that are bundled and shipped with Ma
 36. keytar (MIT)
 37. languine (MIT)
 38. lodash (MIT)
-39. marktext (MIT*)
+39. Markdown Lite and upstream contributors (MIT)
 40. mermaid (MIT)
 41. mitt (MIT)
 42. native-keymap (MIT)
@@ -318,9 +318,9 @@ undefined
 
 
 
-# marktext (MIT*)
+# Markdown Lite and upstream contributors (MIT)
 -------------------------------------------------
-undefined
+See the bundled LICENSE for copyright and license terms.
 
 
 

@@ -92,15 +92,15 @@
       "license": "License",
       "checkUpdates": "Check for Updates"
     },
-    "marktext": {
-      "title": "MarkText",
+    "markdownLite": {
+      "title": "Markdown Lite",
       "checkUpdates": "Check for Updates...",
       "preferences": "Preferences",
       "services": "Services",
-      "hide": "Hide MarkText",
+      "hide": "Hide Markdown Lite",
       "hideOthers": "Hide Others",
       "showAll": "Show All",
-      "quit": "Quit MarkText"
+      "quit": "Quit Markdown Lite"
     },
     "view": {
       "view": "View",
@@ -268,7 +268,7 @@
       "conflict": "The destination already contains an item with this name. Rename it before trying again.",
       "missing": "The source or destination no longer exists. Refresh the folder and try again.",
       "permission": "The item could not be moved. Check folder permissions and whether another application is using it.",
-      "openElsewhere": "Close this file and any documents inside this folder in other MarkText windows before moving it.",
+      "openElsewhere": "Close this file and any documents inside this folder in other Markdown Lite windows before moving it.",
       "destinationOpen": "A document is already open at the destination path. Close it before trying again."
     }
   },
@@ -385,7 +385,7 @@
   },
   "import": {
     "title": "Import or Open",
-    "description": "Drop here to get your stuff into MarkText"
+    "description": "Drop here to get your stuff into Markdown Lite"
   },
   "preferences": {
     "title": "Preferences",
@@ -418,7 +418,7 @@
         "requiresRestart": "Requires restart",
         "hideScrollbars": "Hide scrollbars",
         "smoothScrolling": "Smooth Scrolling",
-        "smoothScrollingNote": "Animate wheel scrolling. Turn off to reduce motion. Restart MarkText to apply changes.",
+        "smoothScrollingNote": "Animate wheel scrolling. Turn off to reduce motion. Restart Markdown Lite to apply changes.",
         "openFilesInNewWindow": "Open files in new window",
         "openFoldersInNewWindow": "Open folders in new window",
         "zoom": "Zoom",
@@ -610,7 +610,7 @@
         "scriptPath": "Script path",
         "invalidScript": "Enter the path to an existing executable script."
       },
-      "defaultBehavior": "The default behavior after pasting or dragging the image to MarkText"
+      "defaultBehavior": "The default behavior after pasting or dragging the image to Markdown Lite"
     },
     "markdown": {
       "title": "Markdown",
@@ -641,10 +641,10 @@
           "simple": "Simple"
         },
         "mermaidLightTheme": {
-          "title": "Mermaid theme for light MarkText themes"
+          "title": "Mermaid theme for light Markdown Lite themes"
         },
         "mermaidDarkTheme": {
-          "title": "Mermaid theme for dark MarkText themes"
+          "title": "Mermaid theme for dark Markdown Lite themes"
         },
         "plantumlServer": {
           "title": "PlantUML Server URL"
@@ -756,7 +756,7 @@
   },
   "commands": {
     "mt": {
-      "hide": "Hide MarkText",
+      "hide": "Hide Markdown Lite",
       "hideOthers": "Hide Others"
     },
     "file": {
@@ -909,7 +909,7 @@
     "close": "Close",
     "fileExists": "File exists {filename}",
     "importWarning": "Import warning",
-    "installPandoc": "Pandoc was not found. Install it, or set the MARKTEXT_PANDOC environment variable to the pandoc binary and restart MarkText.",
+    "installPandoc": "Pandoc was not found. Install it, or set the MARKDOWN_LITE_PANDOC environment variable to the pandoc binary and restart Markdown Lite.",
     "exportWarning": "Export warning",
     "exportWarningMore": "…and {count} more",
     "replace": "Replace",
@@ -923,7 +923,7 @@
     "configSchemaViolation": "Configuration schema violation",
     "copyError": "Copy error",
     "initializationFailed": "Initialization failed {hint}",
-    "otherInstanceDetected": "Another instance of MarkText is already running",
+    "otherInstanceDetected": "Another instance of Markdown Lite is already running",
     "startupError": "Startup error",
     "terminatedDueToError": "Terminated due to error",
     "unexpectedMainProcess": "Unexpected main process error",

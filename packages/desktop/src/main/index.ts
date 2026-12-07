@@ -16,8 +16,8 @@ import { registerSandboxIpcHandlers } from './ipc'
 import { setPlantumlServerSource } from './ipc/diagram'
 import { registerDefaultMarkdown } from './filesystem/defaultMarkdown'
 
-process.env.MARKTEXT_VERSION = MARKTEXT_VERSION
-process.env.MARKTEXT_VERSION_STRING = MARKTEXT_VERSION_STRING
+process.env.MARKDOWN_LITE_VERSION = MARKDOWN_LITE_VERSION
+process.env.MARKDOWN_LITE_VERSION_STRING = MARKDOWN_LITE_VERSION_STRING
 
 app.setName('Markdown Lite')
 setupExceptionHandler()
@@ -93,7 +93,7 @@ registerSandboxIpcHandlers({
   }
 })
 
-electronApp.setAppUserModelId('com.electron.marktext')
+electronApp.setAppUserModelId('com.markdownlite.desktop')
 
 app.on('browser-window-created', (_, window) => {
   optimizer.watchWindowShortcuts(window)
@@ -109,8 +109,8 @@ try {
     : ''
   log.error(t('error.initializationFailed', { hint: msgHint }), errorObj)
 
-  const EXIT_ON_ERROR = !!process.env.MARKTEXT_EXIT_ON_ERROR
-  const SHOW_ERROR_DIALOG = !process.env.MARKTEXT_ERROR_INTERACTION
+  const EXIT_ON_ERROR = !!process.env.MARKDOWN_LITE_EXIT_ON_ERROR
+  const SHOW_ERROR_DIALOG = !process.env.MARKDOWN_LITE_ERROR_INTERACTION
   if (!EXIT_ON_ERROR && SHOW_ERROR_DIALOG) {
     dialog.showErrorBox(
       t('error.startupError'),

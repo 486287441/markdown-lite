@@ -60,7 +60,7 @@ export const getCssForOptions = async(options: PdfCssOptions): Promise<string> =
     } else if (theme === 'liber') {
       output += liberTheme
     } else {
-      const { userDataPath } = window.marktext!.paths as { userDataPath: string }
+      const { userDataPath } = window.markdownLite!.paths as { userDataPath: string }
       const themePath = window.path.join(userDataPath, 'themes/export', theme)
       if (await window.fileUtils.isFile(themePath)) {
         try {

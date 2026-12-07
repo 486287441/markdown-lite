@@ -1425,7 +1425,7 @@ class Format extends Content {
 
         this.muya.editor.history.markInputBoundary('deleteContentBackward', null);
 
-        // fix: #897 in marktext repo
+        // fix: #897 in markdownLite repo
         const { text } = this;
         const { footnote, cjkEmphasis, superSubScript, texMathDollars, texMathGfm, texMathSingleBackslash, texMathDoubleBackslash, highlightSyntax, inlineDiff } = this.muya.options;
         const { labels } = this.inlineEngine;

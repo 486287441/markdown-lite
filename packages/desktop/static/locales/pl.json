@@ -92,15 +92,15 @@
       "license": "Licencja",
       "checkUpdates": "Sprawdź aktualizacje"
     },
-    "marktext": {
-      "title": "MarkText",
+    "markdownLite": {
+      "title": "Markdown Lite",
       "checkUpdates": "Sprawdź aktualizacje...",
       "preferences": "Preferencje",
       "services": "Usługi",
-      "hide": "Ukryj MarkText",
+      "hide": "Ukryj Markdown Lite",
       "hideOthers": "Ukryj pozostałe",
       "showAll": "Pokaż wszystko",
-      "quit": "Zakończ MarkText"
+      "quit": "Zakończ Markdown Lite"
     },
     "view": {
       "view": "Widok",
@@ -268,7 +268,7 @@
       "conflict": "W miejscu docelowym istnieje już element o tej nazwie. Zmień jego nazwę i spróbuj ponownie.",
       "missing": "Źródło lub miejsce docelowe już nie istnieje. Odśwież folder i spróbuj ponownie.",
       "permission": "Nie udało się przenieść elementu. Sprawdź uprawnienia folderu i czy inna aplikacja go nie używa.",
-      "openElsewhere": "Przed przeniesieniem zamknij ten plik oraz wszystkie dokumenty z tego folderu otwarte w innych oknach MarkText.",
+      "openElsewhere": "Przed przeniesieniem zamknij ten plik oraz wszystkie dokumenty z tego folderu otwarte w innych oknach Markdown Lite.",
       "destinationOpen": "Dokument w ścieżce docelowej jest już otwarty. Zamknij go i spróbuj ponownie."
     }
   },
@@ -418,7 +418,7 @@
         "requiresRestart": "Wymaga ponownego uruchomienia",
         "hideScrollbars": "Ukryj paski przewijania",
         "smoothScrolling": "Płynne przewijanie",
-        "smoothScrollingNote": "Animuj przewijanie kółkiem myszy. Wyłącz tę opcję, aby ograniczyć ruch. Uruchom ponownie MarkText, aby zastosować zmiany.",
+        "smoothScrollingNote": "Animuj przewijanie kółkiem myszy. Wyłącz tę opcję, aby ograniczyć ruch. Uruchom ponownie Markdown Lite, aby zastosować zmiany.",
         "openFilesInNewWindow": "Otwieraj pliki w nowym oknie",
         "openFoldersInNewWindow": "Otwieraj foldery w nowym oknie",
         "zoom": "Powiększenie",
@@ -610,7 +610,7 @@
         "scriptPath": "Ścieżka skryptu",
         "invalidScript": "Podaj ścieżkę do istniejącego skryptu wykonywalnego."
       },
-      "defaultBehavior": "Domyślne działanie po wklejeniu lub przeciągnięciu obrazu do MarkText"
+      "defaultBehavior": "Domyślne działanie po wklejeniu lub przeciągnięciu obrazu do Markdown Lite"
     },
     "markdown": {
       "title": "Markdown",
@@ -641,10 +641,10 @@
           "simple": "Prosty"
         },
         "mermaidLightTheme": {
-          "title": "Motyw Mermaid dla jasnych motywów MarkText"
+          "title": "Motyw Mermaid dla jasnych motywów Markdown Lite"
         },
         "mermaidDarkTheme": {
-          "title": "Motyw Mermaid dla ciemnych motywów MarkText"
+          "title": "Motyw Mermaid dla ciemnych motywów Markdown Lite"
         },
         "plantumlServer": {
           "title": "Adres URL serwera PlantUML"
@@ -756,7 +756,7 @@
   },
   "commands": {
     "mt": {
-      "hide": "Ukryj MarkText",
+      "hide": "Ukryj Markdown Lite",
       "hideOthers": "Ukryj pozostałe"
     },
     "file": {
@@ -909,7 +909,7 @@
     "close": "Zamknij",
     "fileExists": "Plik istnieje {filename}",
     "importWarning": "Ostrzeżenie importu",
-    "installPandoc": "Nie znaleziono programu Pandoc. Zainstaluj go lub ustaw zmienną środowiskową MARKTEXT_PANDOC na ścieżkę do pliku wykonywalnego pandoc i uruchom ponownie MarkText.",
+    "installPandoc": "Nie znaleziono programu Pandoc. Zainstaluj go lub ustaw zmienną środowiskową MARKDOWN_LITE_PANDOC na ścieżkę do pliku wykonywalnego pandoc i uruchom ponownie Markdown Lite.",
     "exportWarning": "Ostrzeżenie eksportu",
     "exportWarningMore": "…i {count} więcej",
     "replace": "Zastąp",
@@ -923,7 +923,7 @@
     "configSchemaViolation": "Naruszenie schematu konfiguracji",
     "copyError": "Błąd kopiowania",
     "initializationFailed": "Inicjalizacja nie powiodła się {hint}",
-    "otherInstanceDetected": "Inna instancja MarkText jest już uruchomiona",
+    "otherInstanceDetected": "Inna instancja Markdown Lite jest już uruchomiona",
     "startupError": "Błąd uruchamiania",
     "terminatedDueToError": "Zakończono z powodu błędu",
     "unexpectedMainProcess": "Nieoczekiwany błąd procesu głównego",

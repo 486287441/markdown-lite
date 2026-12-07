@@ -14,8 +14,8 @@ import type { MenuTemplate, MenuPopupPosition } from '@shared/types/menu'
 import type { SerializedStat } from '@shared/types/files'
 
 declare global {
-  const MARKTEXT_VERSION: string
-  const MARKTEXT_VERSION_STRING: string
+  const MARKDOWN_LITE_VERSION: string
+  const MARKDOWN_LITE_VERSION_STRING: string
   const __static: string
 
   interface ElectronIpcRenderer {
@@ -205,7 +205,7 @@ declare global {
     rgPath: string
     // Set by the legacy editor store at runtime; consumed by muya internals.
     DIRNAME: string
-    marktext?: {
+    markdownLite?: {
       env?: { windowId: number; [key: string]: unknown }
       initialState?: {
         codeFontFamily?: string | null

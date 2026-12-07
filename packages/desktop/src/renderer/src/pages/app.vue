@@ -388,8 +388,8 @@ onMounted(async () => {
       container?.removeEventListener('wheel', handleWindowZoom)
     }
   }
-  if (window.marktext?.initialState) {
-    preferencesStore.SET_USER_PREFERENCE(window.marktext.initialState)
+  if (window.markdownLite?.initialState) {
+    preferencesStore.SET_USER_PREFERENCE(window.markdownLite.initialState)
   }
 
   mainStore.LISTEN_WIN_STATUS()
@@ -441,7 +441,7 @@ onMounted(async () => {
     // `initialState` from bootstrap carries nullable URL params (string|null);
     // `addStyles` requires non-null `theme` / `codeFontFamily` strings.
     // Coalesce against DEFAULT_STYLE for every nullable field.
-    const init = window.marktext?.initialState
+    const init = window.markdownLite?.initialState
     const style: AddStylesOptions = {
       theme: init?.theme ?? DEFAULT_STYLE.theme,
       codeFontFamily: init?.codeFontFamily ?? DEFAULT_STYLE.codeFontFamily,

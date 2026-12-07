@@ -96,7 +96,7 @@ export const osxShowAll = (): void => {
 }
 
 
-export const loadMarktextCommands = (commandManager: CommandManager): void => {
+export const loadMarkdownLiteCommands = (commandManager: CommandManager): void => {
   commandManager.add(COMMANDS.MT_HIDE, osxHide)
   commandManager.add(COMMANDS.MT_HIDE_OTHERS, osxHideAll)
 }

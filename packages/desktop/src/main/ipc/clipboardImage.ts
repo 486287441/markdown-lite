@@ -66,7 +66,7 @@ export const beginImageCopy = async(owner: number, marker?: string): Promise<num
     if (marker) {
       const item = items.find((entry) => entry.types.includes('text/html'))
       const html = item ? await (await item.getType('text/html')).text() : ''
-      if (activeImageCopy !== request || !html.includes(`data-marktext-copy="${marker}"`))
+      if (activeImageCopy !== request || !html.includes(`data-markdown-lite-copy="${marker}"`))
         return null
     }
     const fingerprint = await clipboardFingerprint(items)

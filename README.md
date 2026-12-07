@@ -11,7 +11,7 @@
 ```powershell
 pnpm install --frozen-lockfile
 pnpm run build:unpack
-pnpm --filter marktext exec electron-builder --win portable --x64 --publish never
+pnpm --filter markdown-lite exec electron-builder --win portable --x64 --publish never
 ```
 
 便携版单文件 `.exe` 生成在 `dist`。双击运行。
