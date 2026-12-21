@@ -69,6 +69,8 @@ export class PreferenceFile {
       const input: unknown = JSON.parse(readFileSync(this._pathname, 'utf8'))
       if (!object(input)) throw new Error('Invalid preferences')
       this._raw = input
+      // Older versions persisted automatic saving even when it was just the default.
+      if (input.savePolicyVersion === undefined) input.autoSave = false
       for (const [key, rule] of Object.entries(rules)) {
         if (accepts(input[key], rule) && input[key] !== undefined)
           this._value[key] = structuredClone(input[key])
@@ -95,7 +97,7 @@ export class PreferenceFile {
     const next = { ...this._value, ...structuredClone(patch) }
     try {
       mkdirSync(path.dirname(this._pathname), { recursive: true })
-      this._write(this._pathname, JSON.stringify({ ...this._raw, ...next }, null, 2))
+      this._write(this._pathname, JSON.stringify({ ...this._raw, ...next, savePolicyVersion: 1 }, null, 2))
     } catch {
       return { status: 'failed', reason: 'storage-unavailable' }
     }

@@ -7,7 +7,7 @@
   "autoSave": {
     "description": "General--Automatically save the content being edited.",
     "type": "boolean",
-    "default": true
+    "default": false
   },
   "autoSaveDelay": {
     "description": "General--The time in ms after a change that the file is saved.",

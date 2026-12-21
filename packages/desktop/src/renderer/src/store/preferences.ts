@@ -145,7 +145,7 @@ interface ModeTogglePayload {
 
 export const usePreferencesStore = defineStore('preferences', {
   state: (): PreferencesState => ({
-    autoSave: true,
+    autoSave: false,
     autoSaveDelay: 5000,
     titleBarStyle: 'custom',
     openFilesInNewWindow: false,

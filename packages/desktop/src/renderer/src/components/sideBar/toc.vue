@@ -273,7 +273,7 @@ const handleClick = (data: { slug?: unknown }): void => {
 
 .side-bar-toc .el-tree {
   background: transparent;
-  color: var(--sideBarColor);
+  color: color-mix(in srgb, var(--sideBarColor) 60%, var(--editorColor));
   flex: 1;
   min-height: 0;
   scrollbar-width: none;
@@ -294,6 +294,7 @@ const handleClick = (data: { slug?: unknown }): void => {
   min-width: 0;
   overflow: hidden;
   color: inherit;
+  font-size: inherit;
   align-self: center;
   overflow-wrap: break-word;
   text-overflow: ellipsis;
@@ -313,7 +314,7 @@ const handleClick = (data: { slug?: unknown }): void => {
   min-height: 26px;
   padding-inline-end: 6px;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: calc(9px + 3px * var(--document-zoom, 1));
 }
 
 .side-bar-toc .el-tree-node__content:hover {

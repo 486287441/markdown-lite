@@ -70,6 +70,15 @@ export const applyWindowGeometry = (
   const fitted = fitWindowGeometry(state, displays, primary)
   if (window.isMaximized()) window.unmaximize()
   window.setBounds(fitted.normalBounds)
+  // Fractional Windows display scaling can grow the frame on every launch.
+  if (process.platform === 'win32') {
+    const target = fitted.normalBounds
+    const actual = window.getNormalBounds()
+    const dw = target.width - actual.width
+    const dh = target.height - actual.height
+    if ((dw || dh) && Math.abs(dw) <= 2 && Math.abs(dh) <= 2)
+      window.setBounds({ ...target, width: target.width + dw, height: target.height + dh })
+  }
   if (fitted.maximized) window.maximize()
 }
 

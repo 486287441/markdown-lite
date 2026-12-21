@@ -9,12 +9,12 @@ import type EditorWindow from '../windows/editor'
 import type WindowManager from '../app/windowManager'
 import type { FileOpenOptions } from '../windows/editor'
 import { loadMarkdownFile, loadCliMarkdownFile, writeMarkdownFile } from '../filesystem/markdown'
-import { t } from '../i18n'
+import { getCurrentLanguage, t } from '../i18n'
 import { documentWrites } from '../filesystem/documentWrites'
 import { createDefaultLayout } from '@shared/applicationState/defaults'
 import { RecoveryStatus, SessionLifecycle } from '@shared/types/applicationState'
 import { StartupAction } from '@shared/types/preferences'
-import { activateSessionWindow } from '@shared/applicationState/session'
+import { activateSessionWindow, getActiveSessionWindow } from '@shared/applicationState/session'
 import {
   buildWorkspacePlan,
   buildStartupPlan,
@@ -100,7 +100,8 @@ export class SessionHost {
     this._coordinator = new CloseCoordinator({
       getSession: () => this._owner().getState().session,
       checkpoint: (id, transactionId) => this._requestCheckpoint(id, transactionId),
-      choose: async() => 'save',
+      choose: (snapshot) => this._chooseSave(snapshot.id,
+        snapshot.documents.filter((document) => document.content.kind === 'recovery')),
       save: async(snapshot) => {
         for (const document of snapshot.documents.filter(
           (document) => document.content.kind === 'recovery'
@@ -172,7 +173,7 @@ export class SessionHost {
       title,
       resource: { kind: 'untitled' },
       content: markdown ? { kind: 'recovery', contentRevision: 1 } : { kind: 'empty' },
-      readOnly: false,
+      readOnly: true,
       saveFormat: this._defaultFormat(),
       view: null
     }
@@ -231,7 +232,7 @@ export class SessionHost {
       content: raw.isPendingCreation
         ? { kind: 'empty' }
         : { kind: 'disk', baseline: raw.rawBaseline },
-      readOnly: options.readOnly ?? false,
+      readOnly: true,
       saveFormat: {
         encoding: { encoding: raw.encoding.encoding, isBom: !!raw.encoding.isBom },
         lineEnding: raw.lineEnding,
@@ -361,10 +362,7 @@ export class SessionHost {
       const prepared = await this.prepareNewWindow(
         null,
         plan.files.map((file) => file.location.path),
-        [],
-        Object.fromEntries(
-          plan.files.map((file) => [file.location.path, { readOnly: file.readOnly }])
-        )
+        []
       )
       prepared.rememberPaths = []
       prepared.snapshot.workspace = plan.workspace
@@ -390,8 +388,7 @@ export class SessionHost {
     const documents: DocumentSnapshot[] = []
     const statuses: PreparedSessionWindow['statuses'] = []
     for (const document of snapshot.documents) {
-      // Old sessions persisted the former reading-mode flag for ordinary files.
-      document.readOnly = false
+      document.readOnly = true
       if (document.content.kind === 'recovery') {
         const revision = document.content.contentRevision
         const record = records.find(
@@ -524,16 +521,6 @@ export class SessionHost {
       this._accessor.preferences.getAll()
     )
     const prepared = await this._preparePlan(plan, [])
-    const readOnlyOverrides = new Map<string, boolean>()
-    for (const [pathname, optionsForFile] of Object.entries(options)) {
-      if (optionsForFile.readOnly !== undefined)
-        readOnlyOverrides.set(createFileLocation(pathname).key, optionsForFile.readOnly)
-    }
-    for (const document of prepared.snapshot.documents) {
-      if (document.resource.kind !== 'file') continue
-      const readOnly = readOnlyOverrides.get(document.resource.location.key)
-      if (readOnly !== undefined) document.readOnly = readOnly
-    }
     for (const pathname of files) {
       try {
         const loaded = await this._readDocument(pathname, options[pathname])
@@ -585,8 +572,32 @@ export class SessionHost {
     const native = editor.browserWindow
     if (!native) throw new Error('Missing native window')
     if (!this._contexts.has(id)) await this._attachPrepared(prepared)
-    if (prepared.restoreGeometry)
-      applyWindowGeometry(native, prepared.snapshot.geometry, displays(), primary())
+    const previous = (await this._loaded).session
+    // Only cascade from windows whose initial placement has finished.
+    const other = [...this._editors.values()].reverse().find((item) =>
+      this._geometryWriters.has(item.sessionStateId) && !item.browserWindow?.isDestroyed()
+    )?.browserWindow
+    let geometry = prepared.restoreGeometry ? prepared.snapshot.geometry : undefined
+    if (!geometry && other) {
+      const base = captureWindowGeometry(other, displays(), primary())
+      const bounds = base.normalBounds
+      const area = screen.getDisplayMatching(bounds).workArea
+      const x = bounds.x + 24
+      const y = bounds.y + 24
+      geometry = {
+        ...base,
+        maximized: false,
+        normalBounds: {
+          ...bounds,
+          x: x + bounds.width <= area.x + area.width ? x : area.x,
+          y: y + bounds.height <= area.y + area.height ? y : area.y
+        }
+      }
+    } else if (!geometry) {
+      geometry = (getActiveSessionWindow(previous.windows, previous.activeWindowId) ??
+        previous.lastWindow)?.geometry
+    }
+    if (geometry) applyWindowGeometry(native, geometry, displays(), primary())
     editor.projectRoots.restore(
       prepared.snapshot.workspace?.roots.map((root) => ({
         pathname: root.location.path
@@ -598,7 +609,6 @@ export class SessionHost {
     }
     for (const pathname of prepared.rememberPaths ?? [])
       this._accessor.menu.addRecentlyUsedDocument(pathname)
-    let geometry = prepared.restoreGeometry ? prepared.snapshot.geometry : undefined
     const updateGeometry = (): void => {
       if (native.isDestroyed() || !this._owner().getWindow(id)) return
       const captured = captureWindowGeometry(native, displays(), primary(), geometry)
@@ -889,7 +899,13 @@ export class SessionHost {
 
   async closeWindow(editor: EditorWindow): Promise<void> {
     await editor.sessionReady
-    if (editor.sessionStateId) await this._coordinator.closeWindow(editor.sessionStateId)
+    if (!editor.sessionStateId) return
+    // Run the quit transaction while the last editor can still checkpoint.
+    if (process.platform === 'win32' && BrowserWindow.getAllWindows().length === 1) {
+      app.quit()
+      return
+    }
+    await this._coordinator.closeWindow(editor.sessionStateId)
   }
 
   rendererGone(editor: EditorWindow): void {
@@ -1253,6 +1269,20 @@ export class SessionHost {
     }
   }
 
+  private async _chooseSave(windowId: string, documents: DocumentSnapshot[]): Promise<'save' | 'discard' | 'cancel'> {
+    const zh = getCurrentLanguage().startsWith('zh')
+    const { response } = await dialog.showMessageBox(this._native(windowId), {
+      type: 'question',
+      message: zh ? '关闭前要保存更改吗？' : 'Save changes before closing?',
+      detail: documents.map((document) => document.title).join('\n'),
+      buttons: [t('dialog.save'), zh ? '不保存' : "Don't Save", t('dialog.cancel')],
+      defaultId: 0,
+      cancelId: 2,
+      noLink: true
+    })
+    return response === 0 ? 'save' : response === 1 ? 'discard' : 'cancel'
+  }
+
   private async _closeDocuments(
     windowId: string,
     ids: string[]
@@ -1264,6 +1294,12 @@ export class SessionHost {
       const selected = initial.documents.filter((document) => ids.includes(document.id))
       if (selected.length !== new Set(ids).size) return { status: 'failed' }
       const dirty = selected.filter((document) => document.content.kind === 'recovery')
+      const choice = dirty.length ? await this._chooseSave(windowId, dirty) : 'save'
+      if (choice === 'cancel') return { status: 'canceled' }
+      if (choice === 'discard') {
+        const result = await this._endDocuments(windowId, selected, true)
+        return { status: result.status === 'persisted' ? 'closed' : 'canceled' }
+      }
       for (const document of dirty) {
         const result = await this.saveDocument(windowId, document.id, false, true)
         if (result.status !== 'saved')

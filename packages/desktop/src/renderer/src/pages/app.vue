@@ -53,6 +53,23 @@
             <path d="M8.5 4v16" />
           </svg>
         </button>
+        <span class="control-divider" aria-hidden="true" />
+        <button
+          type="button"
+          class="mode-switch"
+          :title="t(currentFile.readOnly ? 'readingMode.unlock' : 'readingMode.lock')"
+          :disabled="currentFile.modeChanging"
+          @click="editorStore.SET_READ_ONLY(currentFile.id, !currentFile.readOnly)"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g v-if="currentFile.readOnly">
+              <rect x="5" y="10" width="14" height="11" rx="2.5" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1" />
+            </g>
+            <path v-else d="m4 16 12.2-12.2a2 2 0 0 1 2.8 0L20.2 5a2 2 0 0 1 0 2.8L8 20l-5 1zM14 6l4 4" />
+          </svg>
+          {{ modeLabel }}
+        </button>
         <div class="zoom-controls">
           <button
             type="button"
@@ -152,6 +169,11 @@ watch(
   { immediate: true }
 )
 
+const modeLabel = computed(() => {
+  const reading = currentFile.value?.readOnly
+  if (locale.value.startsWith('zh')) return reading ? '只读' : '编辑中'
+  return t(reading ? 'readingMode.title' : 'readingMode.edit')
+})
 const pathname = computed(() => currentFile.value?.pathname)
 const filename = computed(() => currentFile.value?.filename)
 const isSaved = computed(() => currentFile.value?.isSaved)
@@ -518,6 +540,21 @@ onMounted(async () => {
 .document-controls button {
   min-width: 28px;
   border-radius: 5px;
+}
+.control-divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 7px;
+  background: color-mix(in srgb, var(--editorColor) 14%, transparent);
+}
+.document-controls .mode-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 7px;
+  margin-right: auto;
+  white-space: nowrap;
 }
 .outline-control {
   display: grid;
