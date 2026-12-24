@@ -1011,5 +1011,31 @@
     "viewImage": "Afficher l’image",
     "copyLink": "Copier l’adresse du lien",
     "resumed": "Le mode édition est activé. L’enregistrement automatique a repris."
+  },
+  "update":   {
+    "title": "Software Update",
+    "availableTitle": "Update Available",
+    "availableMessage": "Version {version} is available. You are using {current}.",
+    "releaseNotes": "What's New",
+    "noReleaseNotes": "No release notes were provided for this version.",
+    "download": "Download Update",
+    "later": "Later",
+    "downloadingTitle": "Downloading Update",
+    "downloadingDetail": "{percent}% · {transferred} / {total}",
+    "downloadingSpeed": "{speed}/s",
+    "downloadedTitle": "Update Ready to Install",
+    "downloadedMessage": "Version {version} has been downloaded. Restart to finish installing.",
+    "installNow": "Restart and Install",
+    "installLater": "Later (install on exit)",
+    "installing": "Restarting…",
+    "errorTitle": "Update Check Failed",
+    "retry": "Retry",
+    "close": "Close",
+    "checking": "Checking for updates…",
+    "upToDateTitle": "Up to Date",
+    "upToDateMessage": "Version {version} is the latest version.",
+    "unknownError": "Unknown error",
+    "unsupported": "This build does not support automatic updates.",
+    "currentVersion": "Current version: {version}"
   }
 }

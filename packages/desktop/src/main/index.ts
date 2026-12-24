@@ -15,6 +15,7 @@ import { t } from './i18n'
 import { registerSandboxIpcHandlers } from './ipc'
 import { setPlantumlServerSource } from './ipc/diagram'
 import { registerDefaultMarkdown } from './filesystem/defaultMarkdown'
+import { initUpdater } from './updater'
 
 process.env.MARKDOWN_LITE_VERSION = MARKDOWN_LITE_VERSION
 process.env.MARKDOWN_LITE_VERSION_STRING = MARKDOWN_LITE_VERSION_STRING
@@ -124,6 +125,8 @@ try {
 setPlantumlServerSource(() => accessor.preferences.getItem<string>('plantumlServer') ?? '')
 
 registerDefaultMarkdown(accessor.preferences)
+
+initUpdater(accessor)
 
 const appController = new App(accessor, args as unknown as { _: string[] })
 appController.init()

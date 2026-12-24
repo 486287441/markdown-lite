@@ -10,6 +10,7 @@ import {
   getShowInSideBar
 } from './menuItems'
 import { useEditorStore } from '@/store/editor'
+import { usePreferencesStore } from '@/store/preferences'
 import { t } from '../../i18n'
 import { popupContextMenu } from '../popupMenu'
 
@@ -56,15 +57,20 @@ export const showContextMenu = (event: ContextMenuClickEvent, tab: TabLike): voi
     item.enabled = !!pathname
   })
 
+  const modeItems: MenuItemShape[] = usePreferencesStore().editOnlyMode
+    ? []
+    : [
+        {
+          label: t(tab.readOnly ? 'readingMode.unlock' : 'readingMode.lock'),
+          enabled: !tab.modeChanging,
+          click: () => {
+            void useEditorStore().SET_READ_ONLY(tab.id, !tab.readOnly)
+          }
+        },
+        SEPARATOR
+      ]
   const items = [
-    {
-      label: t(tab.readOnly ? 'readingMode.unlock' : 'readingMode.lock'),
-      enabled: !tab.modeChanging,
-      click: () => {
-        void useEditorStore().SET_READ_ONLY(tab.id, !tab.readOnly)
-      }
-    },
-    SEPARATOR,
+    ...modeItems,
     closeThis,
     closeOthers,
     closeSaved,

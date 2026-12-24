@@ -253,13 +253,23 @@ export const registerDefaultMarkdown = (preferences: Preference): void => {
       await setDefault(win)
       return
     }
-    if (asking || checkedThisRun || preferences.getItem('defaultMarkdownAsked')) return
+    const version = app.getVersion()
+    const askedVersion = preferences.getItem<string>('defaultMarkdownAskedVersion') || ''
+    // Preferences written before the version was recorded still flag that the
+    // prompt has been answered once, so treat them as an older-version answer.
+    const askedBefore = !!askedVersion || !!preferences.getItem('defaultMarkdownAsked')
+    // Ask once per application version. Updating keeps the same executable path
+    // and Windows registration, so relying on those (or on a one-off flag) would
+    // suppress the prompt on every later update.
+    if (asking || checkedThisRun || askedVersion === version) return
     asking = true
     try {
       const alreadyDefault = await isDefault()
       if (win.isDestroyed()) return
       checkedThisRun = true
-      if (alreadyDefault) return
+      // A fresh installation that is already the default app needs no prompt, but
+      // a new version asks again so the choice is confirmed after each update.
+      if (alreadyDefault && !askedBefore) return
       const labels = copy()
       const { response } = await dialog.showMessageBox(win, {
         type: 'question',
@@ -270,7 +280,10 @@ export const registerDefaultMarkdown = (preferences: Preference): void => {
         cancelId: 1,
         noLink: true
       })
-      preferences.setItem('defaultMarkdownAsked', true)
+      preferences.setItems({
+        defaultMarkdownAsked: true,
+        defaultMarkdownAskedVersion: version
+      })
       if (response === 0 && !win.isDestroyed()) await setDefault(win)
     } catch (error) {
       log.warn('Could not check the Markdown association', error)

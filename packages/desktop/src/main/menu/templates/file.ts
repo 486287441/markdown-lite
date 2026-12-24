@@ -13,7 +13,8 @@ export default function(
   userPreference: Preference,
   recentlyUsedFiles: string[]
 ): MenuItemConstructorOptions {
-  const { autoSave } = userPreference.getAll()
+  const { autoSave, confirmSaveOnClose } = userPreference.getAll()
+  const autoSaveForced = confirmSaveOnClose === false
   const submenu: MenuItemConstructorOptions[] = [
     {
       label: t('menu.file.newWindow'),
@@ -106,7 +107,8 @@ export default function(
     {
       label: t('menu.file.autoSave'),
       type: 'checkbox',
-      checked: !!autoSave,
+      checked: !!autoSave || autoSaveForced,
+      enabled: !autoSaveForced,
       id: 'autoSaveMenuItem',
       click(menuItem, browserWindow) {
         actions.autoSave(menuItem, browserWindow as BrowserWindow | undefined)

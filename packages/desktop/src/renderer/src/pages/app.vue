@@ -53,8 +53,9 @@
             <path d="M8.5 4v16" />
           </svg>
         </button>
-        <span class="control-divider" aria-hidden="true" />
+        <span v-if="!editOnlyMode" class="control-divider" aria-hidden="true" />
         <button
+          v-if="!editOnlyMode"
           type="button"
           class="mode-switch"
           :title="t(currentFile.readOnly ? 'readingMode.unlock' : 'readingMode.lock')"
@@ -109,6 +110,7 @@
       </footer>
       <command-palette />
       <rename />
+      <update-dialog />
     </div>
   </div>
 </template>
@@ -123,6 +125,7 @@ import EditorWithTabs from '@/components/editorWithTabs/index.vue'
 import TitleBar from '@/components/titleBar/index.vue'
 import CommandPalette from '@/components/commandPalette/index.vue'
 import Rename from '@/components/rename/index.vue'
+import UpdateDialog from '@/components/updateDialog/index.vue'
 import { DEFAULT_STYLE } from '@/config'
 import { useLayoutStore } from '@/store/layout'
 import { useListenForMainStore } from '@/store/listenForMain'
@@ -153,7 +156,7 @@ const { t, locale } = useI18n()
 const editorContainer = ref<HTMLElement | null>(null)
 
 const { windowActive, platform, init } = storeToRefs(mainStore)
-const { sourceCode, theme, customCss, textDirection, zoom, documentLayout } = storeToRefs(preferencesStore)
+const { sourceCode, theme, customCss, textDirection, zoom, documentLayout, editOnlyMode } = storeToRefs(preferencesStore)
 const { projectTree } = storeToRefs(projectStore)
 const { currentFile } = storeToRefs(editorStore)
 
@@ -424,7 +427,7 @@ onMounted(async () => {
   projectStore.LISTEN_FOR_UPDATE_PROJECT()
   projectStore.LISTEN_FOR_LOAD_PROJECT()
   stopSidebarContextMenu = projectStore.LISTEN_FOR_SIDEBAR_CONTEXT_MENU()
-  autoUpdateStore.LISTEN_FOR_UPDATE()
+  void autoUpdateStore.init()
   preferencesStore.ASK_FOR_USER_PREFERENCE()
   preferencesStore.LISTEN_TOGGLE_VIEW()
   editorStore.LISTEN_SCREEN_SHOT()

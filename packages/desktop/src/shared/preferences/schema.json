@@ -4,6 +4,26 @@
     "type": "boolean",
     "default": false
   },
+  "defaultMarkdownAskedVersion": {
+    "description": "General--Application version for which the default Markdown app prompt was last answered.--internal",
+    "type": "string",
+    "default": ""
+  },
+  "confirmSaveOnClose": {
+    "description": "Files--Ask whether to save changes before closing. When off, files auto-save periodically and before exit.",
+    "type": "boolean",
+    "default": true
+  },
+  "autoCheckUpdates": {
+    "description": "General--Automatically check for new versions on startup and periodically.",
+    "type": "boolean",
+    "default": true
+  },
+  "editOnlyMode": {
+    "description": "Files--Use edit mode only and disable reading mode.",
+    "type": "boolean",
+    "default": false
+  },
   "autoSave": {
     "description": "General--Automatically save the content being edited.",
     "type": "boolean",

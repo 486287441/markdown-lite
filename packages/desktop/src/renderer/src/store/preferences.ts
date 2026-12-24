@@ -18,6 +18,9 @@ export type FileSortBy = 'created' | 'modified' | 'title'
 export type FileSortOrder = 'asc' | 'desc'
 
 export interface PreferencesState {
+  confirmSaveOnClose: boolean
+  autoCheckUpdates: boolean
+  editOnlyMode: boolean
   autoSave: boolean
   autoSaveDelay: number
   titleBarStyle: TitleBarStyle | string
@@ -145,6 +148,9 @@ interface ModeTogglePayload {
 
 export const usePreferencesStore = defineStore('preferences', {
   state: (): PreferencesState => ({
+    confirmSaveOnClose: true,
+    autoCheckUpdates: true,
+    editOnlyMode: false,
     autoSave: false,
     autoSaveDelay: 5000,
     titleBarStyle: 'custom',
@@ -257,7 +263,10 @@ export const usePreferencesStore = defineStore('preferences', {
   }),
 
   getters: {
-    getAll: (state): PreferencesState => state
+    getAll: (state): PreferencesState => state,
+    // "Ask on close" off means the classic all-auto-save behavior, so periodic
+    // saving is forced on regardless of the standalone autoSave preference.
+    autoSaveEnabled: (state): boolean => state.autoSave || !state.confirmSaveOnClose
   },
 
   actions: {

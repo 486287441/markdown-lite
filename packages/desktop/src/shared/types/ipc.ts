@@ -8,6 +8,7 @@ import type { IKeyboardLayoutInfo, IKeyboardMapping } from 'native-keymap'
 import type { TabOptions, SidebarOpenOptions, PageOptions, ExportType, SerializedStat, LineEnding, FileChangeDetail, PandocExportPayload } from './files'
 import type { MenuTemplate, MenuPopupPosition } from './menu'
 import type { PandocCommandInfo } from './pandoc'
+import type { UpdateState } from './update'
 
 export interface SaveDialogRequest {
   title?: string
@@ -37,6 +38,11 @@ import type { StateIpcInvokeChannels, StateIpcMainEvents } from './applicationSt
 
 export interface IpcInvokeChannels extends StateIpcInvokeChannels {
   'mt::default-markdown::request': { args: [automatic: boolean]; ret: void }
+  'mt::update::get-state': { args: []; ret: UpdateState }
+  'mt::update::check': { args: [manual?: boolean]; ret: UpdateState }
+  'mt::update::download': { args: []; ret: UpdateState }
+  'mt::update::install': { args: []; ret: void }
+  'mt::update::dismiss': { args: []; ret: UpdateState }
   'mt::get-recently-used-documents': { args: []; ret: RecentDocument[] }
   'mt::project-remove-root': { args: [key: string]; ret: boolean }
   'mt::project-retry-root': { args: [key: string]; ret: boolean }
@@ -120,7 +126,6 @@ export interface IpcSendChannels {
   'menu-add-recently-used': [filePath: string]
   'menu-clear-recently-used': []
   'mt::remove-recently-used-document': [pathname: string]
-  'mt::NEED_UPDATE': [payload?: unknown]
   'mt::add-recently-used-document': [filePath: string]
   'mt::app-try-quit': []
   'mt::ask-for-image-auto-path': [payload: unknown]
@@ -211,10 +216,7 @@ export interface IpcSyncChannels {
 
 export interface IpcMainEventChannels extends StateIpcMainEvents {
   'language-changed': [language: string]
-  'mt::UPDATE_AVAILABLE': [info?: unknown]
-  'mt::UPDATE_DOWNLOADED': [info?: unknown]
-  'mt::UPDATE_ERROR': [error: unknown]
-  'mt::UPDATE_NOT_AVAILABLE': [info?: unknown]
+  'mt::update:state': [state: UpdateState]
   'mt::cm-copy-as-html': []
   'mt::cm-copy-as-rich': []
   'mt::cm-insert-paragraph': [direction: 'before' | 'after']

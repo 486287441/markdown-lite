@@ -1,8 +1,20 @@
 appId: com.markdownlite.desktop
 productName: Markdown Lite
+# electron-updater reads app-update.yml (generated from this block) at runtime
+# and fetches latest*.yml from GitHub Releases. The release workflow publishes
+# every v* tag; local build:* scripts still pass --publish never.
+publish:
+  provider: github
+  owner: 486287441
+  repo: markdown-lite
+  releaseType: release
 directories:
   buildResources: build
   output: ../../dist
+# The portable (zip) build sets MARKDOWN_LITE_PORTABLE=1 and this hook drops
+# updater.exe next to markdown-lite.exe so the external updater can replace
+# the installation. NSIS/macOS/Linux builds ignore the hook.
+afterPack: ./build/afterPack.cjs
 files:
   - '!**/.vscode/*'
   - '!src/*'
@@ -126,7 +138,6 @@ win:
   artifactName: 'markdown-lite-win-${arch}-${version}.${ext}'
   target:
     - target: 'nsis'
-    - target: 'zip'
   icon: static/icon.ico
 nsis:
   artifactName: 'markdown-lite-win-${arch}-${version}-setup.${ext}'

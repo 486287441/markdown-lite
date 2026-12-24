@@ -1011,5 +1011,31 @@
     "viewImage": "檢視圖片",
     "copyLink": "複製連結位址",
     "resumed": "已切換至編輯模式，自動儲存已恢復。"
+  },
+  "update":   {
+    "title": "軟體更新",
+    "availableTitle": "發現新版本",
+    "availableMessage": "新版本 {version} 已發布，目前版本為 {current}。",
+    "releaseNotes": "更新內容",
+    "noReleaseNotes": "此版本未提供更新說明。",
+    "download": "下載更新",
+    "later": "稍後",
+    "downloadingTitle": "正在下載更新",
+    "downloadingDetail": "{percent}% · {transferred} / {total}",
+    "downloadingSpeed": "{speed}/s",
+    "downloadedTitle": "更新已就緒",
+    "downloadedMessage": "新版本 {version} 已下載完成，重新啟動即可完成安裝。",
+    "installNow": "立即重新啟動並安裝",
+    "installLater": "稍後（結束時自動安裝）",
+    "installing": "正在重新啟動…",
+    "errorTitle": "檢查更新失敗",
+    "retry": "重試",
+    "close": "關閉",
+    "checking": "正在檢查更新…",
+    "upToDateTitle": "已是最新版本",
+    "upToDateMessage": "目前版本 {version} 已是最新。",
+    "unknownError": "未知錯誤",
+    "unsupported": "目前版本不支援自動更新。",
+    "currentVersion": "目前版本：{version}"
   }
 }

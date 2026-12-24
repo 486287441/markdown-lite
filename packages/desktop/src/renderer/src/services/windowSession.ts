@@ -200,6 +200,37 @@ class WindowSession {
         { flush: 'sync' }
       )
     )
+    // "Edit mode only" leaves no read-only state, so release every locked tab immediately.
+    this._stops.push(
+      watch(
+        () => this._preferences.editOnlyMode,
+        (editOnly) => {
+          if (!editOnly) return
+          for (const tab of this._editor.tabs) {
+            if (tab.readOnly && !tab.modeChanging) void this._editor.SET_READ_ONLY(tab.id, false)
+          }
+        }
+      )
+    )
+    // Entering the all-auto-save mode also saves changes that were already pending.
+    this._stops.push(
+      watch(
+        () => this._preferences.autoSaveEnabled,
+        (enabled) => {
+          if (!enabled) return
+          for (const tab of this._editor.tabs) {
+            if (
+              tab.pathname &&
+              !tab.isSaved &&
+              !tab.readOnly &&
+              !tab.modeChanging &&
+              !tab.diskConflict
+            )
+              this._editor.HANDLE_AUTO_SAVE(tab)
+          }
+        }
+      )
+    )
     await this._flush()
   }
 

@@ -310,7 +310,7 @@ class AppMenu {
     })
   }
 
-  updateAutoSaveMenu = (autoSave: boolean): void => {
+  updateAutoSaveMenu = (autoSave: boolean, forced = false): void => {
     this.windowMenus.forEach((value) => {
       const { menu, type } = value
       if (type !== MenuType.EDITOR || !menu) {
@@ -321,7 +321,8 @@ class AppMenu {
       if (!autoSaveMenu) {
         return
       }
-      autoSaveMenu.checked = autoSave
+      autoSaveMenu.checked = autoSave || forced
+      autoSaveMenu.enabled = !forced
     })
   }
 
@@ -437,8 +438,9 @@ class AppMenu {
       if (prefs.theme !== undefined || prefs.followSystemTheme !== undefined) {
         this.updateAppMenu()
       }
-      if (prefs.autoSave !== undefined) {
-        this.updateAutoSaveMenu(prefs.autoSave)
+      if (prefs.autoSave !== undefined || prefs.confirmSaveOnClose !== undefined) {
+        const autoSaveForced = this._preferences.getItem<boolean>('confirmSaveOnClose') === false
+        this.updateAutoSaveMenu(!!this._preferences.getItem('autoSave'), autoSaveForced)
       }
       if (prefs.texMathDollars !== undefined || prefs.githubAlerts !== undefined) {
         this.updateAppMenu()

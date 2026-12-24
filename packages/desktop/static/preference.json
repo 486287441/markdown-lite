@@ -1,4 +1,7 @@
 {
+  "confirmSaveOnClose": true,
+  "autoCheckUpdates": true,
+  "editOnlyMode": false,
   "autoSave": false,
   "autoSaveDelay": 5000,
   "titleBarStyle": "custom",

@@ -22,6 +22,8 @@
     "build:win": "pnpm --filter markdown-lite build:win",
     "build:win:x64": "pnpm --filter markdown-lite build:win:x64",
     "build:win:arm64": "pnpm --filter markdown-lite build:win:arm64",
+    "build:win:portable": "pnpm --filter markdown-lite build:win:portable",
+    "build:win:portable:arm64": "pnpm --filter markdown-lite build:win:portable:arm64",
     "build:mac": "pnpm --filter markdown-lite build:mac",
     "build:mac:x64": "pnpm --filter markdown-lite build:mac:x64",
     "build:mac:arm64": "pnpm --filter markdown-lite build:mac:arm64",

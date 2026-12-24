@@ -183,6 +183,8 @@ export const useEditorStore = defineStore('editor', {
 
   actions: {
     async SET_READ_ONLY(tabId: string, value: boolean): Promise<void> {
+      const preferencesStore = usePreferencesStore()
+      if (value && preferencesStore.editOnlyMode) return
       const tab = this.tabs.find((item) => item.id === tabId)
       if (!tab || tab.modeChanging || tab.readOnly === value) return
       tab.modeChanging = true
@@ -200,7 +202,7 @@ export const useEditorStore = defineStore('editor', {
           !tab.isSaved &&
           !tab.diskConflict &&
           tab.pathname &&
-          usePreferencesStore().autoSave
+          preferencesStore.autoSaveEnabled
         ) {
           this.HANDLE_AUTO_SAVE(tab)
           this.pushTabNotification({
@@ -1109,7 +1111,7 @@ export const useEditorStore = defineStore('editor', {
       blocks
     }: ContentChangePayload): void {
       const preferencesStore = usePreferencesStore()
-      const { autoSave } = preferencesStore
+      const autoSave = preferencesStore.autoSaveEnabled
       if (!id) {
         throw new Error('Listen for document change but id was not set!')
       } else if (this.tabs.length === 0) {

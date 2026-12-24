@@ -78,6 +78,7 @@ class Preference extends TypedEmitter<PreferenceEvents> {
       this.setItems(settings)
     })
     ipcMain.on('mt::cmd-toggle-autosave', () => {
+      if (this.getItem<boolean>('confirmSaveOnClose') === false) return
       this.setItem('autoSave', !this.getItem('autoSave'))
     })
 

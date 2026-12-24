@@ -78,6 +78,7 @@ export class SessionHost {
   private readonly _coordinator: CloseCoordinator
   private _quitAllowed = false
   private _quitting = false
+  private _pendingQuitAction: (() => void) | null = null
   private _startupWarning: string | undefined
   private _startupActiveId: string | null = null
   private readonly _startupWindowIds = new Set<string>()
@@ -100,8 +101,11 @@ export class SessionHost {
     this._coordinator = new CloseCoordinator({
       getSession: () => this._owner().getState().session,
       checkpoint: (id, transactionId) => this._requestCheckpoint(id, transactionId),
-      choose: (snapshot) => this._chooseSave(snapshot.id,
-        snapshot.documents.filter((document) => document.content.kind === 'recovery')),
+      choose: async(snapshot) => {
+        if (!this._confirmSaveOnClose()) return 'save'
+        return this._chooseSave(snapshot.id,
+          snapshot.documents.filter((document) => document.content.kind === 'recovery'))
+      },
       save: async(snapshot) => {
         for (const document of snapshot.documents.filter(
           (document) => document.content.kind === 'recovery'
@@ -141,10 +145,26 @@ export class SessionHost {
         .then(() => {
           if (this._owner().getState().session.lifecycle === SessionLifecycle.CLOSED && this._editors.size === 0) {
             this._quitAllowed = true
-            app.quit()
+            const action = this._pendingQuitAction
+            this._pendingQuitAction = null
+            if (action) {
+              try {
+                action()
+              } catch (error) {
+                this.report(error)
+                app.quit()
+              }
+            } else {
+              app.quit()
+            }
+          } else {
+            this._pendingQuitAction = null
           }
         })
-        .catch((error) => this.report(error))
+        .catch((error) => {
+          this._pendingQuitAction = null
+          this.report(error)
+        })
         .finally(() => {
           this._quitting = false
         })
@@ -167,13 +187,21 @@ export class SessionHost {
     }
   }
 
+  private _editOnlyMode(): boolean {
+    return !!this._accessor.preferences.getItem<boolean>('editOnlyMode')
+  }
+
+  private _confirmSaveOnClose(): boolean {
+    return this._accessor.preferences.getItem<boolean>('confirmSaveOnClose') !== false
+  }
+
   private _blankDocument(markdown = '', title = 'Untitled-1'): DocumentSnapshot {
     return {
       id: createStateId(),
       title,
       resource: { kind: 'untitled' },
       content: markdown ? { kind: 'recovery', contentRevision: 1 } : { kind: 'empty' },
-      readOnly: true,
+      readOnly: !this._editOnlyMode(),
       saveFormat: this._defaultFormat(),
       view: null
     }
@@ -232,7 +260,7 @@ export class SessionHost {
       content: raw.isPendingCreation
         ? { kind: 'empty' }
         : { kind: 'disk', baseline: raw.rawBaseline },
-      readOnly: true,
+      readOnly: !this._editOnlyMode(),
       saveFormat: {
         encoding: { encoding: raw.encoding.encoding, isBom: !!raw.encoding.isBom },
         lineEnding: raw.lineEnding,
@@ -387,8 +415,9 @@ export class SessionHost {
     const contents: RegisteredDocumentContent[] = []
     const documents: DocumentSnapshot[] = []
     const statuses: PreparedSessionWindow['statuses'] = []
+    const editOnly = this._editOnlyMode()
     for (const document of snapshot.documents) {
-      document.readOnly = true
+      document.readOnly = !editOnly
       if (document.content.kind === 'recovery') {
         const revision = document.content.contentRevision
         const record = records.find(
@@ -897,6 +926,16 @@ export class SessionHost {
     })
   }
 
+  /**
+   * Run the normal quit transaction (save / confirm open documents) and then
+   * invoke `action` instead of a plain quit. Used to install a downloaded update.
+   */
+  quitForUpdate(action: () => void): void {
+    if (this._pendingQuitAction || this._quitting) return
+    this._pendingQuitAction = action
+    app.quit()
+  }
+
   async closeWindow(editor: EditorWindow): Promise<void> {
     await editor.sessionReady
     if (!editor.sessionStateId) return
@@ -1294,7 +1333,7 @@ export class SessionHost {
       const selected = initial.documents.filter((document) => ids.includes(document.id))
       if (selected.length !== new Set(ids).size) return { status: 'failed' }
       const dirty = selected.filter((document) => document.content.kind === 'recovery')
-      const choice = dirty.length ? await this._chooseSave(windowId, dirty) : 'save'
+      const choice = dirty.length && this._confirmSaveOnClose() ? await this._chooseSave(windowId, dirty) : 'save'
       if (choice === 'cancel') return { status: 'canceled' }
       if (choice === 'discard') {
         const result = await this._endDocuments(windowId, selected, true)
