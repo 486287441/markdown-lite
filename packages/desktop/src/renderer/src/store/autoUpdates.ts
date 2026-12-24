@@ -15,7 +15,7 @@ export const useAutoUpdatesStore = defineStore('autoUpdates', () => {
   /** Whether the update dialog should be on screen. */
   const visible = computed<boolean>(() => {
     const current = state.value
-    if (current.status === 'downloading') return true
+    if (current.status === 'downloading') return current.manual
     if (current.status === 'available') {
       return !!current.newVersion && current.dismissedVersion !== current.newVersion
     }

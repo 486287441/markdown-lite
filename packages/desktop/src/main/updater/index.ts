@@ -4,11 +4,11 @@ import fs from 'node:fs'
 import { existsSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { app, BrowserWindow, ipcMain, net } from 'electron'
+import { app, autoUpdater as nativeUpdater, BrowserWindow, ipcMain, net } from 'electron'
 import type { IpcMainEvent } from 'electron'
 import log from 'electron-log'
-import { autoUpdater, type ProgressInfo, type UpdateInfo } from 'electron-updater'
-import { createUpdateState, type UpdateState } from '@shared/types/update'
+import { autoUpdater, type ProgressInfo, type UpdateCheckResult, type UpdateInfo } from 'electron-updater'
+import { createUpdateState, type UpdateState } from '../../shared/types/update'
 import type { SessionHost } from '../applicationState/sessionHost'
 import type Preference from '../preferences'
 import { onInternalChannel } from '../utils/internalIpc'
@@ -20,6 +20,7 @@ import {
 } from './portable'
 import { getUpdaterMode, type UpdaterMode } from './support'
 
+const DOWNLOAD_IDLE_MS = 90_000
 const AUTO_CHECK_DELAY_MS = 4000
 const AUTO_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000
 
@@ -65,6 +66,8 @@ export class UpdateService {
   private _autoCheckInterval: NodeJS.Timeout | null = null
   private _portableRelease: PortableRelease | null = null
   private _portableZipPath = ''
+  private _electronToken: UpdateCheckResult['cancellationToken']
+  private _downloadTimer: NodeJS.Timeout | null = null
   private _portableAbort: AbortController | null = null
   private _portableInstalling = false
 
@@ -115,6 +118,14 @@ export class UpdateService {
       return this._state
     }
 
+    if (this._state.status === 'checking') {
+      if (manual) {
+        this._manual = true
+        this._setState({ manual: true })
+      }
+      return this._state
+    }
+
     if (manual) {
       this._manual = true
       this._dismissedVersion = ''
@@ -150,7 +161,26 @@ export class UpdateService {
 
     try {
       this._setState({ status: 'checking', error: '', progress: null, manual: this._manual })
-      await autoUpdater.checkForUpdates()
+      // The cancellation token is only available after the update-available event.
+      const result = await autoUpdater.checkForUpdates()
+      if (!result) throw new Error('Update check unavailable')
+      if (!result.isUpdateAvailable) return this._state
+      this._electronToken = result.cancellationToken
+      const info = result.updateInfo
+      if (this._dismissedVersion && this._dismissedVersion !== info.version) {
+        this._dismissedVersion = ''
+      }
+      this._offerUpdate({
+        newVersion: info.version ?? '',
+        releaseName: info.releaseName ?? '',
+        releaseDate: info.releaseDate ?? '',
+        releaseNotes: normalizeReleaseNotes(info) || this._state.releaseNotes,
+        progress: null,
+        error: '',
+        manual: this._manual,
+        dismissedVersion: this._dismissedVersion,
+        downloadedDismissed: false
+      })
     } catch (error) {
       // The 'error' event normally reports this first; keep the state consistent
       // when an error happens before any event is emitted.
@@ -165,25 +195,43 @@ export class UpdateService {
     return this._state
   }
 
-  download(): UpdateState {
+  private _offerUpdate(patch: Partial<UpdateState>): void {
+    const background = !this._manual && !this._dismissedVersion &&
+      this._deps.preferences.getItem<boolean>('autoCheckUpdates') !== false
+    const available = { ...this._state, ...patch, status: 'available' as const }
+    if (background) {
+      this._state = available
+      this.download(false)
+    } else {
+      this._setState(available)
+    }
+  }
+
+  download(manual = true): UpdateState {
     if (!this._supported) return this._state
-    if (this._mode === 'portable') return this._downloadPortable()
+    if (this._mode === 'portable') return this._downloadPortable(manual)
     if (this._state.status !== 'available') return this._state
-    this._manual = true
+    this._manual = manual
     this._downloadedDismissed = false
     this._setState({
       status: 'downloading',
-      manual: true,
+      manual: this._manual,
       downloadedDismissed: false,
       error: '',
       progress: { percent: 0, transferred: 0, total: 0, bytesPerSecond: 0 }
     })
-    void autoUpdater.downloadUpdate().catch((error) => {
+    const token = this._electronToken
+    this._downloadTimer = setTimeout(() => {
+      token?.cancel()
+      this._setState({ status: 'error', error: 'Update download timed out', manual: this._manual })
+    }, DOWNLOAD_IDLE_MS)
+    void autoUpdater.downloadUpdate(token).catch((error) => {
+      if (token !== this._electronToken || token?.cancelled) return
       if (this._state.status !== 'error') {
         this._setState({
           status: 'error',
           error: errorMessage(error) || t('update.unknownError'),
-          manual: true
+          manual: this._manual
         })
       }
     })
@@ -218,7 +266,10 @@ export class UpdateService {
   }
 
   dismiss(): UpdateState {
-    if (this._state.status === 'available') {
+    if (this._state.status === 'downloading') {
+      this._manual = false
+      this._setState({ manual: false })
+    } else if (this._state.status === 'available') {
       this._dismissedVersion = this._state.newVersion
       this._setState({ dismissedVersion: this._dismissedVersion })
     } else if (this._state.status === 'downloaded') {
@@ -230,7 +281,14 @@ export class UpdateService {
     return this._state
   }
 
+  private _stopDownloadTimer(): void {
+    if (this._downloadTimer) clearTimeout(this._downloadTimer)
+    this._downloadTimer = null
+  }
+
   dispose(): void {
+    this._stopDownloadTimer()
+    this._electronToken?.cancel()
     if (this._autoCheckTimer) clearTimeout(this._autoCheckTimer)
     if (this._autoCheckInterval) clearInterval(this._autoCheckInterval)
     this._autoCheckTimer = null
@@ -260,8 +318,7 @@ export class UpdateService {
         this._dismissedVersion = ''
       }
       this._portableRelease = release
-      this._setState({
-        status: 'available',
+      this._offerUpdate({
         newVersion: release.version,
         releaseName: release.name,
         releaseDate: release.date,
@@ -283,14 +340,14 @@ export class UpdateService {
     return this._state
   }
 
-  private _downloadPortable(): UpdateState {
+  private _downloadPortable(manual: boolean): UpdateState {
     const release = this._portableRelease
     if (this._state.status !== 'available' || !release) return this._state
-    this._manual = true
+    this._manual = manual
     this._downloadedDismissed = false
     this._setState({
       status: 'downloading',
-      manual: true,
+      manual: this._manual,
       downloadedDismissed: false,
       error: '',
       progress: { percent: 0, transferred: 0, total: release.size, bytesPerSecond: 0 }
@@ -304,7 +361,7 @@ export class UpdateService {
         this._setState({
           status: 'error',
           error: errorMessage(error) || t('update.unknownError'),
-          manual: true
+          manual: this._manual
         })
       }
     })
@@ -319,6 +376,9 @@ export class UpdateService {
     await fs.promises.rm(partPath, { force: true })
     let handle: Awaited<ReturnType<typeof fs.promises.open>> | null = null
     try {
+      this._downloadTimer = setTimeout(() => {
+        controller.abort(new Error('Update download timed out'))
+      }, DOWNLOAD_IDLE_MS)
       const response = await net.fetch(release.downloadUrl, {
         signal: controller.signal,
         redirect: 'follow'
@@ -328,6 +388,9 @@ export class UpdateService {
       }
       const total = Number(response.headers.get('content-length')) || release.size || 0
       const reader = response.body.getReader()
+      controller.signal.addEventListener('abort', () => {
+        void reader.cancel().catch(() => undefined)
+      }, { once: true })
       handle = await fs.promises.open(partPath, 'w')
       const hash = crypto.createHash('sha256')
       const started = Date.now()
@@ -335,11 +398,14 @@ export class UpdateService {
       let lastEmit = 0
       while (true) {
         const { done, value } = await reader.read()
+        controller.signal.throwIfAborted()
         if (done) break
+        if (!value.byteLength) continue
+        this._downloadTimer?.refresh()
         const chunk = Buffer.from(value)
         transferred += chunk.length
         hash.update(chunk)
-        await handle.write(chunk)
+        await handle.writeFile(chunk)
         const now = Date.now()
         if (now - lastEmit >= 250) {
           lastEmit = now
@@ -355,15 +421,16 @@ export class UpdateService {
           })
         }
       }
+      this._stopDownloadTimer()
       await handle.close()
       handle = null
       const computed = hash.digest('hex')
-      if (release.sha256 && release.sha256 !== computed) {
+      if ((release.size && transferred !== release.size) || release.sha256 !== computed) {
         throw new Error('Update package checksum mismatch')
       }
       await fs.promises.rm(zipPath, { force: true })
       await fs.promises.rename(partPath, zipPath)
-      this._portableRelease = { ...release, sha256: release.sha256 || computed }
+      this._portableRelease = release
       this._portableZipPath = zipPath
       this._setState({
         status: 'downloaded',
@@ -379,8 +446,9 @@ export class UpdateService {
     } catch (error) {
       if (handle) await handle.close().catch(() => undefined)
       await fs.promises.rm(partPath, { force: true }).catch(() => undefined)
-      throw error
+      throw controller.signal.reason ?? error
     } finally {
+      this._stopDownloadTimer()
       if (this._portableAbort === controller) this._portableAbort = null
     }
   }
@@ -419,7 +487,7 @@ export class UpdateService {
       '--version',
       release.version
     ]
-    if (release.sha256) args.push('--sha256', release.sha256)
+    args.push('--sha256', release.sha256)
     try {
       const child = spawn(updater, args, {
         cwd: os.tmpdir(),
@@ -427,6 +495,7 @@ export class UpdateService {
         stdio: 'ignore'
       })
       child.on('error', (error) => log.error('Portable update: updater spawn error:', error))
+      if (!child.pid) return false
       child.unref()
       this._portableInstalling = true
       log.info(`Portable update: launched updater for ${release.version}`)
@@ -440,24 +509,6 @@ export class UpdateService {
   private _listenForUpdaterEvents(): void {
     autoUpdater.on('checking-for-update', () => {
       this._setState({ status: 'checking', error: '', progress: null, manual: this._manual })
-    })
-
-    autoUpdater.on('update-available', (info: UpdateInfo) => {
-      if (this._dismissedVersion && this._dismissedVersion !== info.version) {
-        this._dismissedVersion = ''
-      }
-      this._setState({
-        status: 'available',
-        newVersion: info.version ?? '',
-        releaseName: info.releaseName ?? '',
-        releaseDate: info.releaseDate ?? '',
-        releaseNotes: normalizeReleaseNotes(info) || this._state.releaseNotes,
-        progress: null,
-        error: '',
-        manual: this._manual,
-        dismissedVersion: this._dismissedVersion,
-        downloadedDismissed: false
-      })
     })
 
     autoUpdater.on('update-not-available', () => {
@@ -474,6 +525,8 @@ export class UpdateService {
     })
 
     autoUpdater.on('download-progress', (progress: ProgressInfo) => {
+      if (this._state.status !== 'downloading' || this._electronToken?.cancelled) return
+      if (progress.transferred > (this._state.progress?.transferred ?? 0)) this._downloadTimer?.refresh()
       this._setState({
         status: 'downloading',
         progress: {
@@ -486,6 +539,12 @@ export class UpdateService {
     })
 
     autoUpdater.on('update-downloaded', (info: UpdateInfo) => {
+      this._stopDownloadTimer()
+      // On macOS the ZIP is only staged here. Wait for Squirrel to verify it.
+      if (process.platform === 'darwin') {
+        this._setState({ progress: { percent: 100, transferred: 0, total: 0, bytesPerSecond: 0 } })
+        return
+      }
       log.info(`Auto update: version ${info.version} downloaded and ready to install`)
       this._setState({
         status: 'downloaded',
@@ -499,6 +558,12 @@ export class UpdateService {
         downloadedDismissed: false
       })
     })
+
+    if (process.platform === 'darwin') {
+      nativeUpdater.on('update-downloaded', () => {
+        this._setState({ status: 'downloaded', downloadedDismissed: false, error: '' })
+      })
+    }
 
     autoUpdater.on('error', (error: Error) => {
       log.error('Auto update error:', error?.stack ?? error)
@@ -550,6 +615,7 @@ export class UpdateService {
   }
 
   private _setState(patch: Partial<UpdateState>): void {
+    if (patch.status && patch.status !== 'downloading') this._stopDownloadTimer()
     this._state = { ...this._state, ...patch }
     this._broadcast()
   }

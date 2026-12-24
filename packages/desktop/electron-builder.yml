@@ -5,7 +5,7 @@ productName: Markdown Lite
 # every v* tag; local build:* scripts still pass --publish never.
 publish:
   provider: github
-  owner: 486287441
+  owner: '486287441'
   repo: markdown-lite
   releaseType: release
 directories:
@@ -157,7 +157,6 @@ mac:
     - NSDocumentsFolderUsageDescription: Application requests access to the user's Documents folder.
     - NSDownloadsFolderUsageDescription: Application requests access to the user's Downloads folder.
   icon: static/icon.icns
-  notarize: false
   target:
     - dmg
     - zip

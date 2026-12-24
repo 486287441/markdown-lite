@@ -11,7 +11,7 @@ export interface PortableRelease {
   assetName: string
   downloadUrl: string
   size: number
-  /** SHA-256 of the zip when GitHub exposes an asset digest, otherwise empty. */
+  /** SHA-256 of the zip from GitHub. */
   sha256: string
 }
 
@@ -69,6 +69,7 @@ const parseDigest = (digest: string | null | undefined): string => {
 export const fetchLatestPortableRelease = async (currentVersion: string): Promise<PortableRelease | null> => {
   const url = `https://api.github.com/repos/${GITHUB_RELEASE_OWNER}/${GITHUB_RELEASE_REPO}/releases/latest`
   const response = await net.fetch(url, {
+    signal: AbortSignal.timeout(30_000),
     headers: {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
@@ -80,8 +81,8 @@ export const fetchLatestPortableRelease = async (currentVersion: string): Promis
   }
   const release = (await response.json()) as GithubRelease
   const version = stripVersionPrefix(release.tag_name ?? '')
-  if (!version) {
-    throw new Error('Latest GitHub release has no version tag')
+  if (!/^\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error('Latest GitHub release has no stable version tag')
   }
   if (!isNewerVersion(version, currentVersion)) return null
 
@@ -91,6 +92,9 @@ export const fetchLatestPortableRelease = async (currentVersion: string): Promis
     throw new Error(`Release ${version} does not include ${assetName}`)
   }
 
+  const sha256 = parseDigest(asset.digest)
+  if (!sha256) throw new Error('Missing SHA-256 digest for portable update')
+
   return {
     version,
     name: (release.name ?? '').trim(),
@@ -99,7 +103,7 @@ export const fetchLatestPortableRelease = async (currentVersion: string): Promis
     assetName,
     downloadUrl: asset.browser_download_url,
     size: typeof asset.size === 'number' && asset.size > 0 ? asset.size : 0,
-    sha256: parseDigest(asset.digest)
+    sha256
   }
 }
 

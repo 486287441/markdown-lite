@@ -68,7 +68,7 @@ func parseOptions() (options, error) {
 	flag.StringVar(&opts.targetDir, "target", "", "Installation directory to update")
 	flag.StringVar(&opts.exeName, "exe", "markdown-lite.exe", "Main executable name inside the installation directory")
 	flag.StringVar(&opts.version, "version", "", "Version being installed")
-	flag.StringVar(&opts.sha256, "sha256", "", "Expected SHA-256 of the update zip (optional)")
+	flag.StringVar(&opts.sha256, "sha256", "", "Expected SHA-256 of the update zip")
 	flag.BoolVar(&opts.relocated, "relocated", false, "Set on the temporary copy that performs the update")
 	flag.Parse()
 	if strings.TrimSpace(opts.zipPath) == "" {
@@ -119,8 +119,12 @@ func main() {
 		return
 	}
 
-	if err := applyUpdate(opts); err != nil {
+	if err := applyUpdate(opts, launchApp); err != nil {
 		logf("update failed: %v", err)
+		if errors.Is(err, errRollback) {
+			showError("回滚未完成，请保留备份。 / Rollback incomplete. Keep the backups.\n\n" + err.Error())
+			return
+		}
 		showError("Markdown Lite 更新失败 / Update failed:\n\n" + err.Error() + "\n\n将重新启动当前版本。\nThe current version will be restarted.")
 		if launchErr := launchApp(opts.targetDir, opts.exeName); launchErr != nil {
 			logf("restart after failed update failed: %v", launchErr)
@@ -128,11 +132,7 @@ func main() {
 		return
 	}
 
-	logf("update applied successfully, restarting app")
-	if err := launchApp(opts.targetDir, opts.exeName); err != nil {
-		logf("restart failed: %v", err)
-		showError("Markdown Lite 已更新，但无法自动重新启动。\nUpdate installed, but Markdown Lite could not be restarted:\n\n" + err.Error())
-	}
+	logf("update applied and app started")
 }
 
 // relocateAndStart copies this executable into the temp directory and starts
@@ -190,7 +190,24 @@ func launchApp(targetDir, exeName string) error {
 	if err := cmd.Start(); err != nil {
 		return err
 	}
-	return cmd.Process.Release()
+	// Catch loader failures and crashes during early startup. Never replace
+	// files while the new process is still running.
+	done := make(chan error, 1)
+	go func() { done <- cmd.Wait() }()
+	select {
+	case err := <-done:
+		return err
+	case <-time.After(5 * time.Second):
+		return nil
+	}
+}
+
+func processOpenError(err error) error {
+	// OpenProcess returns ERROR_INVALID_PARAMETER for a PID that no longer exists.
+	if errors.Is(err, syscall.Errno(87)) {
+		return nil
+	}
+	return fmt.Errorf("cannot verify that Markdown Lite exited: %w", err)
 }
 
 func waitForProcessExit(pid int, timeoutMs int) error {
@@ -199,8 +216,7 @@ func waitForProcessExit(pid int, timeoutMs int) error {
 	}
 	handle, err := syscall.OpenProcess(synchronize, false, uint32(pid))
 	if err != nil {
-		// The process is already gone.
-		return nil
+		return processOpenError(err)
 	}
 	defer syscall.CloseHandle(handle)
 	event, err := syscall.WaitForSingleObject(handle, uint32(timeoutMs))
@@ -216,7 +232,7 @@ func waitForProcessExit(pid int, timeoutMs int) error {
 	return fmt.Errorf("unexpected wait result: %d", event)
 }
 
-func applyUpdate(opts options) error {
+func applyUpdate(opts options, launch func(string, string) error) error {
 	zipAbs, err := filepath.Abs(opts.zipPath)
 	if err != nil {
 		return err
@@ -224,7 +240,9 @@ func applyUpdate(opts options) error {
 	if _, err := os.Stat(zipAbs); err != nil {
 		return fmt.Errorf("update package not found: %w", err)
 	}
-	if expected := strings.TrimSpace(opts.sha256); expected != "" {
+	if expected := strings.TrimSpace(opts.sha256); expected == "" {
+		return errors.New("missing update package checksum")
+	} else {
 		actual, err := fileSHA256(zipAbs)
 		if err != nil {
 			return fmt.Errorf("failed to verify update package: %w", err)
@@ -244,11 +262,18 @@ func applyUpdate(opts options) error {
 	if err := extractZip(zipAbs, staging); err != nil {
 		return fmt.Errorf("failed to extract update package: %w", err)
 	}
-	if info, err := os.Stat(filepath.Join(staging, opts.exeName)); err != nil || info.IsDir() {
-		return fmt.Errorf("update package does not contain %s", opts.exeName)
+	for _, name := range []string{opts.exeName, "updater.exe"} {
+		if info, err := os.Stat(filepath.Join(staging, name)); err != nil || !info.Mode().IsRegular() || info.Size() == 0 {
+			return fmt.Errorf("update package does not contain %s", name)
+		}
 	}
 
-	if err := replaceFiles(staging, opts.targetDir); err != nil {
+	if err := replaceFiles(staging, opts.targetDir, func() error {
+		if err := launch(opts.targetDir, opts.exeName); err != nil {
+			return fmt.Errorf("new version failed to start: %w", err)
+		}
+		return nil
+	}); err != nil {
 		return err
 	}
 	_ = os.Remove(zipAbs)
@@ -313,97 +338,106 @@ func extractFile(file *zip.File, target string) error {
 	return writeErr
 }
 
+var errRollback = errors.New("rollback incomplete")
+
 type change struct {
-	dest        string
-	backup      string
-	hadOriginal bool
+	dest   string
+	backup string
 }
 
-// replaceFiles copies the extracted files over the installation directory.
-// Unchanged files are skipped; replaced files are backed up first so a failure
-// part-way through leaves the previous version usable.
-func replaceFiles(staging, target string) error {
-	var changes []change
-
-	rollback := func() {
-		for i := len(changes) - 1; i >= 0; i-- {
-			item := changes[i]
-			if item.hadOriginal {
-				_ = os.Remove(item.dest)
-				if err := withRetry(func() error { return os.Rename(item.backup, item.dest) }); err != nil {
-					logf("rollback failed for %s: %v", item.dest, err)
-				}
-			} else {
-				_ = os.Remove(item.dest)
-			}
-		}
+// Keep backups on the same volume until the new application has started.
+// A separate directory per attempt preserves backups from earlier failures.
+func replaceFiles(staging, target string, launch func() error) error {
+	work, err := os.MkdirTemp(target, ".markdown-lite-update-")
+	if err != nil {
+		return err
 	}
-
-	err := filepath.WalkDir(staging, func(current string, entry fs.DirEntry, walkErr error) error {
+	var changes []change
+	var dirs []string
+	tmp := filepath.Join(work, "new")
+	err = filepath.WalkDir(staging, func(current string, entry fs.DirEntry, walkErr error) error {
 		if walkErr != nil {
 			return walkErr
 		}
 		rel, err := filepath.Rel(staging, current)
-		if err != nil {
+		if err != nil || rel == "." {
 			return err
-		}
-		if rel == "." {
-			return nil
 		}
 		dest := filepath.Join(target, rel)
-		if entry.IsDir() {
-			return os.MkdirAll(dest, 0o755)
+		info, statErr := os.Lstat(dest)
+		if statErr != nil && !os.IsNotExist(statErr) {
+			return statErr
 		}
-		if filesEqual(current, dest) {
+		if entry.IsDir() {
+			if statErr == nil {
+				if !info.IsDir() || info.Mode()&os.ModeSymlink != 0 {
+					return fmt.Errorf("unsafe destination directory %s", rel)
+				}
+				return nil
+			}
+			if err := os.Mkdir(dest, 0755); err != nil {
+				return err
+			}
+			dirs = append(dirs, dest)
 			return nil
 		}
-		if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
-			return err
+		if statErr == nil {
+			if !info.Mode().IsRegular() {
+				return fmt.Errorf("cannot replace non-file %s", rel)
+			}
+			if filesEqual(current, dest) {
+				return nil
+			}
 		}
-
-		tmp := dest + ".markdown-lite-new"
-		_ = os.Remove(tmp)
-		if err := withRetry(func() error {
-			_ = os.Remove(tmp)
-			return copyFile(current, tmp)
-		}); err != nil {
-			_ = os.Remove(tmp)
+		if err := withRetry(func() error { return copyFile(current, tmp) }); err != nil {
 			return fmt.Errorf("copy %s: %w", rel, err)
 		}
-
 		item := change{dest: dest}
-		if _, err := os.Stat(dest); err == nil {
-			backup := dest + ".markdown-lite-old"
-			_ = os.Remove(backup)
-			if err := withRetry(func() error { return os.Rename(dest, backup) }); err != nil {
-				_ = os.Remove(tmp)
+		if statErr == nil {
+			item.backup = filepath.Join(work, "old", rel)
+			if err := os.MkdirAll(filepath.Dir(item.backup), 0755); err != nil {
+				return err
+			}
+			if err := withRetry(func() error { return os.Rename(dest, item.backup) }); err != nil {
 				return fmt.Errorf("backup %s: %w", rel, err)
 			}
-			item.backup = backup
-			item.hadOriginal = true
-		}
-		if err := withRetry(func() error { return os.Rename(tmp, dest) }); err != nil {
-			_ = os.Remove(tmp)
-			if item.hadOriginal {
-				_ = withRetry(func() error { return os.Rename(item.backup, dest) })
-			}
-			return fmt.Errorf("replace %s: %w", rel, err)
 		}
 		changes = append(changes, item)
+		if err := withRetry(func() error { return os.Rename(tmp, dest) }); err != nil {
+			return fmt.Errorf("replace %s: %w", rel, err)
+		}
 		logf("updated %s", rel)
 		return nil
 	})
-	if err != nil {
-		rollback()
-		return err
+	if err == nil {
+		err = launch()
 	}
-
-	for _, item := range changes {
-		if item.hadOriginal {
-			_ = os.Remove(item.backup)
+	if err != nil {
+		var failed error
+		for i := len(changes) - 1; i >= 0; i-- {
+			item := changes[i]
+			restoreErr := withRetry(func() error {
+				if item.backup != "" {
+					return os.Rename(item.backup, item.dest)
+				}
+				if e := os.Remove(item.dest); !os.IsNotExist(e) {
+					return e
+				}
+				return nil
+			})
+			failed = errors.Join(failed, restoreErr)
+		}
+		for i := len(dirs) - 1; i >= 0; i-- {
+			_ = os.Remove(dirs[i])
+		}
+		if failed != nil {
+			return errors.Join(err, fmt.Errorf("%w, backups: %s: %w", errRollback, work, failed))
 		}
 	}
-	return nil
+	if cleanupErr := os.RemoveAll(work); cleanupErr != nil {
+		logf("cleanup: %v", cleanupErr)
+	}
+	return err
 }
 
 func withRetry(action func() error) error {

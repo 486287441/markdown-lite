@@ -57,8 +57,11 @@
 
         <p v-if="status === 'error'" class="update-error">{{ errorMessage }}</p>
 
-        <footer v-if="status !== 'downloading' && status !== 'checking'" class="update-actions">
-          <template v-if="status === 'available'">
+        <footer v-if="status !== 'checking'" class="update-actions">
+          <button v-if="status === 'downloading'" type="button" class="update-button" @click="updateStore.dismiss()">
+            {{ t('update.later') }}
+          </button>
+          <template v-else-if="status === 'available'">
             <button type="button" class="update-button" @click="updateStore.dismiss()">
               {{ t('update.later') }}
             </button>

@@ -16,7 +16,7 @@
       <label class="setting-line setting-line--stacked">
         <span class="setting-copy">
           <span>{{ zh ? '自动检查更新' : 'Check for updates automatically' }}</span>
-          <small>{{ zh ? '启动时和运行期间自动检查新版本，下载与安装前都会先询问你。' : 'Check for new versions on startup and periodically. You decide before anything is downloaded or installed.' }}</small>
+          <small>{{ zh ? '启动时和运行期间自动检查并下载更新。下载后可立即重启安装，或在下次退出时安装。' : 'Check and download updates on startup and periodically. Restart to install or install on exit.' }}</small>
         </span>
         <input
           type="checkbox"

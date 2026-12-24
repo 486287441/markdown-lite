@@ -2,86 +2,110 @@ name: Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  release:
+  build:
     strategy:
       fail-fast: false
-      # Publish one platform at a time so the jobs share the same GitHub Release
-      # without racing to create it.
-      max-parallel: 1
       matrix:
-        include:
-          - os: windows-latest
-            args: --win --x64
-          - os: macos-latest
-            args: --mac --arm64
-          - os: ubuntu-latest
-            args: --linux AppImage --x64
+        os: [windows-2022, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Verify tag matches package version
-        shell: bash
-        run: |
-          VERSION=$(node -p "require('./packages/desktop/package.json').version")
-          TAG="${GITHUB_REF_NAME#v}"
-          if [ "$VERSION" != "$TAG" ]; then
-            echo "::error::Tag ${GITHUB_REF_NAME} does not match packages/desktop/package.json version ${VERSION}"
-            exit 1
-          fi
-
-      - name: Install Linux build dependencies
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libsecret-1-dev libx11-dev libxkbfile-dev
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v4
         with:
-          version: 10.33.4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: pnpm
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Type check
-        run: pnpm --filter markdown-lite exec vue-tsc --noEmit -p tsconfig.json
-
-      - name: Setup Go for portable updater
+      - name: Check stable release version
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ "$GITHUB_REF_NAME" == "v$version" && "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$version" == "$(node -p "require('./packages/desktop/package.json').version")" ]]
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter markdown-lite exec vue-tsc --noEmit -p tsconfig.json
+      - run: pnpm --filter markdown-lite exec vitest run test/unit/updater.test.ts
+      - run: pnpm --filter markdown-lite build
+      - uses: actions/setup-go@v5
         if: runner.os == 'Windows'
-        uses: actions/setup-go@v5
         with:
-          go-version: '1.24.x'
+          go-version: stable
           cache: false
-
-      - name: Build main, preload and renderer
-        run: pnpm --filter markdown-lite build
-
-      - name: Package and publish to GitHub Releases
-        run: pnpm --filter markdown-lite exec electron-builder ${{ matrix.args }} --publish always
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-
-      - name: Build and publish portable zip (external updater)
+      - name: Test updater and package portable x64
         if: runner.os == 'Windows'
-        run: pnpm exec tsx scripts/build-portable.ts --x64 --publish always
+        shell: pwsh
+        run: |
+          go -C tools/portable-updater test ./...
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          pnpm exec tsx scripts/build-portable.ts --x64
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path 'dist/*-portable.zip').Path)
+          try {
+            $entries = $zip.Entries.FullName
+            if ($entries -notcontains 'markdown-lite.exe' -or $entries -notcontains 'updater.exe' -or
+                ($entries -match '(^|/)(app-update|latest)\.yml$') -or (Test-Path dist/latest.yml)) {
+              throw 'Invalid portable package'
+            }
+          } finally { $zip.Dispose() }
+      - name: Sign and verify macOS arm64 application and update feed
+        if: runner.os == 'macOS'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          : "${CSC_LINK:?Configure Developer ID Application signing in repository secrets}"
+          pnpm --filter markdown-lite exec electron-builder --mac dmg zip --arm64 --publish never -c.forceCodeSigning=true
+          app="dist/mac-arm64/Markdown Lite.app"
+          codesign --verify --deep --strict "$app"
+          codesign -dv --verbose=4 "$app" 2>&1 | grep '^Authority=Developer ID Application:'
+          test -s "$app/Contents/Resources/app-update.yml"
+          base="markdown-lite-mac-arm64-${GITHUB_REF_NAME#v}"
+          test -s "dist/$base.dmg"
+          test -s "dist/$base.zip"
+          grep -F "$base.zip" dist/latest-mac.yml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ runner.os }}
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            dist/*-portable.zip
+            dist/*.dmg
+            dist/*-mac-*.zip
+            dist/latest-mac.yml
+            dist/*.blockmap
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: release
+      - name: Publish both platforms together
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          test -s "release/markdown-lite-win-x64-${tag#v}-portable.zip"
+          test -s release/latest-mac.yml
+          gh release create "$tag" release/* --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "Markdown Lite $tag" --generate-notes
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest
